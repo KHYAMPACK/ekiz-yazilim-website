@@ -79,6 +79,7 @@ function pngSize(buf) {
 const JOBS = [
   { svg: "ekiz-mark.svg", out: "ekiz-mark-512.png", width: 512 },
   { svg: "ekiz-mark.svg", out: "ekiz-mark-128.png", width: 128 },
+  { svg: "ekiz-mark.svg", out: "ekiz-mark-200.png", width: 200 },
   { svg: "ekiz-mark-black.svg", out: "ekiz-mark-black-512.png", width: 512 },
   { svg: "ekiz-mark-black.svg", out: "ekiz-mark-black-128.png", width: 128 },
   { svg: "ekiz-logo-horizontal-white.svg", out: "ekiz-logo-horizontal-white-1200.png", width: 1200 },

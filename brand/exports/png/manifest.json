@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-26T16:14:45.942Z",
+  "generatedAt": "2026-11-06T00:31:54.383Z",
   "fonts": [
     "SpaceGrotesk.ttf",
     "arial.ttf",
@@ -22,6 +22,12 @@
       "bytes": 2160,
       "width": 128,
       "height": 128
+    },
+    {
+      "out": "ekiz-mark-200.png",
+      "bytes": 3296,
+      "width": 200,
+      "height": 200
     },
     {
       "out": "ekiz-mark-black-512.png",
