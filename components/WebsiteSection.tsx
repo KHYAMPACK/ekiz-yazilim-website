@@ -47,17 +47,21 @@ export default function WebsiteSection() {
         </div>
 
         <Link
-          href="/web-sitesi"
+          href="/isler/anasehir-koleji"
           className="group relative block w-full overflow-hidden rounded-3xl border border-sc-border bg-sc-bg shadow-[0_30px_80px_-30px_rgba(229,138,92,0.3)]"
+          aria-label="Anaşehir Koleji vaka çalışmasını oku"
         >
           <Image
-            src="/works/sahika-desktop.png"
-            alt="Yayındaki bir Ekiz Yazılım sitesi"
-            width={1280}
-            height={720}
+            src="/works/anasehir-home.jpg"
+            alt="Anaşehir Koleji’nin yayındaki web sitesi"
+            width={1440}
+            height={900}
             className="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             sizes="(max-width: 1024px) 100vw, 560px"
           />
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#121211]/85 px-3.5 py-1.5 text-xs font-medium text-sc-text backdrop-blur">
+            Anaşehir Koleji · vaka çalışması →
+          </span>
           <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-[#121211]/85 px-3.5 py-1.5 text-xs font-medium text-sc-text backdrop-blur">
             <span className="size-1.5 rounded-full bg-sc-accent" aria-hidden />
             Yayında

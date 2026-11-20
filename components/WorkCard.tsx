@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { STATUS_LABEL, type Work } from "@/lib/works";
 import WorkIcon from "./WorkIcons";
 
@@ -103,8 +104,13 @@ export default function WorkCard({ project }: { project: Work }) {
           ))}
         </ul>
 
-        {project.href || project.repo ? (
+        {project.href || project.repo || project.caseStudy ? (
           <div className="mt-auto flex flex-wrap gap-2 pt-8">
+            {project.caseStudy ? (
+              <Link href={project.caseStudy} className="sc-btn sc-btn--primary !min-h-11">
+                Vaka çalışması
+              </Link>
+            ) : null}
             {project.href ? (
               <a
                 href={project.href}

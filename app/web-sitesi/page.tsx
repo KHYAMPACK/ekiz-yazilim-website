@@ -7,6 +7,7 @@ import WebPains from "@/components/websitesi/WebPains";
 import WebPillars from "@/components/websitesi/WebPillars";
 import WebPlan from "@/components/websitesi/WebPlan";
 import WebProcess from "@/components/websitesi/WebProcess";
+import WebReferences from "@/components/websitesi/WebReferences";
 import WebResearch from "@/components/websitesi/WebResearch";
 import WebProgress from "@/components/websitesi/WebProgress";
 import WebScheduleSection from "@/components/websitesi/WebScheduleSection";
@@ -134,6 +135,7 @@ export default function WebSitesiPage() {
       <ScHeader />
       <main>
         <WebHero wa={wa} />
+        <WebReferences />
         <WebTaskMarquee />
         <WebPains />
         <WebResearch />

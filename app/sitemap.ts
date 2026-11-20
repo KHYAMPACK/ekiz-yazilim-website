@@ -65,6 +65,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${seo.siteUrl}/isler/anasehir-koleji`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${seo.siteUrl}/arastirma`,
       lastModified,
       changeFrequency: "monthly",

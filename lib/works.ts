@@ -23,6 +23,8 @@ export type Work = {
   icon?: WorkIcon;
   /** Short line shown on the card for private or offline work (e.g. why there is no link) */
   note?: string;
+  /** Internal case study page, when one exists */
+  caseStudy?: string;
   /** Overrides the group the card is shown in (default: derived from status and link) */
   group?: WorkGroup;
 };
@@ -163,10 +165,12 @@ const allWorks: Work[] = [
       "Bursluluk sınavı sayfası, açılır duyuru ve ön kayıt akışı",
       "Akademik takvim, SSS ve tören albümleri",
       "Kayıt formu ve WhatsApp; KVKK aydınlatma metinleri ve çerez onayı",
+      "Bursluluk, iş başvurusu ve iletişim formları yönetim paneline düşüyor",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
     href: "https://anasehirkoleji.com",
     repo: gh("anasehir-koleji-website"),
+    caseStudy: "/isler/anasehir-koleji",
   },
   {
     id: "fmx",
@@ -398,9 +402,9 @@ const allWorks: Work[] = [
 
 /** Display order. Within the "Yayında" group the first entries are the strongest, most open work. */
 const ORDER = [
+  "anasehir",
   "agile",
   "scholares",
-  "anasehir",
   "atlas",
   "lider",
   "ekiz",
