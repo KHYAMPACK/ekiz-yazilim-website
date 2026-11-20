@@ -92,7 +92,7 @@ const PROOF = [
   { name: "Atlas Eğitim Kurumu", note: "Takip sistemini her gün kullanıyor." },
   { name: "Özel Başak Akademi", note: "Etüt merkezi — kurumsal web sitesi." },
   { name: "Lider Çocuklar Anaokulu", note: "Anaokulu — kurumsal web sitesi." },
-  { name: "Şahika Öncü Minikler", note: "Kreş — kurumsal web sitesi." },
+  { name: "Anaşehir Koleji", note: "Özel okul — kurumsal web sitesi." },
 ] as const;
 
 const FAQS = [

@@ -79,6 +79,13 @@ const WORK = [
     href: "https://www.atlasegitimkurumu.com",
   },
   {
+    name: "Anaşehir Koleji",
+    kind: "Private school website",
+    body: "A site for a private school in Ankara with nursery, kindergarten, primary and middle school: school pages, a scholarship-exam campaign with a pre-registration flow, academic calendar, FAQ, photo albums, and privacy notices with cookie consent.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+    href: "https://anasehirkoleji.com",
+  },
+  {
     name: "Matemageist",
     kind: "Education website",
     body: "A maths education site with sections for each school year, a blog, course packages, student coaching and a student sign-in area.",
