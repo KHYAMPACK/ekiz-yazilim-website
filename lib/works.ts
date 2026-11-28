@@ -216,7 +216,8 @@ const allWorks: Work[] = [
     kind: "site",
     domain: "denizlilidercocuklaranaokulu.com",
     tags: ["web"],
-    status: "live",
+    status: "offline",
+    note: "Şu an yayında değil.",
     blurb:
       "Denizli Merkezefendi’de anaokulu için kurumsal site: atölyeler, galeri ve iletişim.",
     highlights: [
@@ -225,7 +226,6 @@ const allWorks: Work[] = [
       "Her push’ta CI: lint, tip kontrolü, test, build",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Vitest", "GitHub Actions"],
-    href: "https://www.denizlilidercocuklaranaokulu.com",
     repo: gh("lider-cocuklar-website"),
   },
   {
@@ -406,7 +406,6 @@ const ORDER = [
   "agile",
   "scholares",
   "atlas",
-  "lider",
   "ekiz",
   "basak",
   "matemageist",
@@ -417,6 +416,7 @@ const ORDER = [
   "fmx",
   "hustle",
   "heart-house",
+  "lider",
   "sahika",
   "budabi",
 ] as const;

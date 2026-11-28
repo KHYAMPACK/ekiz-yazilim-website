@@ -5,10 +5,10 @@ import WebReveal from "./WebReveal";
 /** Live reference sites with a screenshot in /public/works (Anaşehir has its own case study). */
 const OTHERS = [
   {
-    name: "Lider Çocuklar Anaokulu",
-    meta: "Anaokulu · Denizli",
-    href: "https://www.denizlilidercocuklaranaokulu.com",
-    img: "/works/lider-desktop.png",
+    name: "Atlas Eğitim Kurumu",
+    meta: "LGS hazırlık · Denizli",
+    href: "https://www.atlasegitimkurumu.com",
+    img: "/works/atlas-desktop.png",
   },
   {
     name: "Özel Başak Akademi",

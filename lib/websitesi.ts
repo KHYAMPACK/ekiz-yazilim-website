@@ -210,10 +210,10 @@ export const CARE = {
 
 export const WORKS = [
   {
-    name: "Lider Çocuklar Anaokulu",
-    meta: "Anaokulu — Yenişehir",
-    href: "https://www.denizlilidercocuklaranaokulu.com",
-    desktop: "/works/lider-desktop.png",
+    name: "Atlas Eğitim Kurumu",
+    meta: "LGS hazırlık — Denizli",
+    href: "https://www.atlasegitimkurumu.com",
+    desktop: "/works/atlas-desktop.png",
   },
   {
     name: "Özel Başak Akademi",

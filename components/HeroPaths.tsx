@@ -21,8 +21,8 @@ const services = [
     href: "/egitim",
   },
   {
-    title: "Küçük işler",
-    body: "QR menü, form, Google’da görünme, eski sitenin düzeltilmesi.",
+    title: "Başka bir şey",
+    body: "QR menü, form, eski sitenin düzeltilmesi ya da aklınızdaki herhangi bir iş.",
     example: "Ne gerektiğini birlikte bulalım",
     href: "/#iletisim",
   },

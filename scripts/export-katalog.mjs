@@ -20,7 +20,7 @@ const services = [
   ["Web sitesi", "Okul, kurum, dükkân ya da kişisel site. Tasarımdan yayına kadar."],
   ["Online mağaza", "Ürün, ödeme, kargo ve sipariş takibi."],
   ["Uygulama ve panel", "Öğrenci takibi, randevu, stok, müşteri kaydı gibi işe özel sistemler."],
-  ["Küçük işler", "QR menü, form, Google'da görünme, eski sitenin düzeltilmesi."],
+  ["Başka bir şey", "QR menü, form, eski sitenin düzeltilmesi ya da aklınızdaki herhangi bir iş."],
 ];
 
 const works = [
