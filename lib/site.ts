@@ -7,7 +7,7 @@ export const site = {
   phone: process.env.NEXT_PUBLIC_PHONE ?? "905515998156",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "905515998156",
   responseTime: "24 saat içinde dönüş",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/mert-ekiz-4136b2254/",
   instagram: "https://www.instagram.com/ekizyazilim/",
   /** Optional Cal.com / Calendly / Google Appointments URL */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",

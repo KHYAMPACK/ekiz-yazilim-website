@@ -33,16 +33,28 @@ export default function SiteFooter() {
               <dd>{site.city}</dd>
             </div>
           </dl>
-          {wa && (
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-block text-sm text-white/70 transition-colors hover:text-white"
-            >
-              WhatsApp
-            </a>
-          )}
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
+            {wa && (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                WhatsApp
+              </a>
+            )}
+            {site.linkedin && (
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                LinkedIn
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="flex shrink-0 flex-col gap-3 text-sm text-white/55 md:items-end md:text-right">
