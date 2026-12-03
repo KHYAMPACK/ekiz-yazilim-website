@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 :root {
   --bg: #eef0f7; --app: #f7f7fc; --card: #ffffff; --ink: #1d1b2e; --muted: #6f6c85; --line: #e6e5f0;
@@ -20,6 +20,35 @@ body { font-family: "Nunito", system-ui, sans-serif; color: var(--ink); backgrou
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 svg { display: block; flex: none; }
+
+/* Ekiz Yazılım frame around the app (desktop) */
+body { background: #faf9f5; }
+@media (min-width: 761px) {
+  body { background-color: #faf9f5; background-image: radial-gradient(circle, #e3dfd2 1px, transparent 1.2px); background-size: 26px 26px; }
+}
+.ek-head, .ek-foot { position: fixed; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 22px 34px; font-family: "Space Grotesk", system-ui, sans-serif; color: #141413; pointer-events: none; }
+.ek-head { top: 0; }
+.ek-foot { bottom: 0; font-size: 13px; color: #6b6860; }
+.ek-head a, .ek-foot a { pointer-events: auto; color: inherit; text-decoration: none; }
+.ek-brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
+.ek-web { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #b6512a; border: 1px solid #e3dfd2; background: #fff; padding: 9px 15px; border-radius: 99px; }
+.ek-web:hover { border-color: #e58a5c; }
+.ek-foot b { color: #141413; font-weight: 600; }
+.ek-mark { position: fixed; right: -90px; bottom: -110px; width: 520px; height: 520px; opacity: .07; pointer-events: none; z-index: 0; }
+.ek-glow { position: absolute; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(229,138,92,.28), rgba(229,138,92,0) 65%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+.phone-wrap { position: relative; display: grid; place-items: center; }
+.phone-wrap .phone { position: relative; z-index: 1; }
+
+/* control panel in Ekiz colours */
+.ctrl { font-family: "Space Grotesk", system-ui, sans-serif; --pri: #141413; --pri-soft: #f3f0e8; --mint: #e58a5c; --line: #e3dfd2; --muted: #6b6860; color: #141413; position: relative; z-index: 1; }
+.ctrl .tag { color: #b6512a; }
+.ctrl h1 { font-weight: 600; letter-spacing: -.035em; }
+.ctrl .roles button { font-weight: 600; }
+.ctrl .roles button.on { color: #faf9f5; }
+.ctrl .mod b { font-weight: 600; }
+.ctrl .mod span.sub { font-weight: 400; }
+.ctrl .mod.on .mi { background: #fbe7dc; color: #b6512a; }
+.ctrl .btn { background: #141413; color: #faf9f5; font-weight: 600; }
 
 /* layout */
 .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 32px; }
@@ -224,8 +253,10 @@ svg { display: block; flex: none; }
   .wrap { display: block; padding: 0; height: 100%; }
   .phone { width: 100%; height: 100%; border-radius: 0; padding: 0; box-shadow: none; background: var(--app); }
   .screen { border-radius: 0; }
-  .topbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; flex: none; }
-  .topbar .dm { color: var(--sun); letter-spacing: .1em; font-size: 11px; }
+  .topbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: #141413; color: #faf9f5; font-size: 13px; font-weight: 600; flex: none; font-family: "Space Grotesk", system-ui, sans-serif; }
+  .topbar .dm { display: flex; align-items: center; gap: 7px; color: #e58a5c; letter-spacing: .1em; font-size: 11px; }
+  .ek-head, .ek-foot, .ek-mark, .ek-glow { display: none; }
+  .phone-wrap { display: block; height: 100%; }
   .topbar button { margin-left: auto; background: rgba(255,255,255,.14); color: #fff; padding: 7px 12px; border-radius: 10px; font-weight: 800; font-size: 13px; display: flex; gap: 6px; align-items: center; }
   .ah, .hero { padding-top: 16px; }
   .ctrl { position: fixed; inset: auto 0 0 0; width: auto; z-index: 50; background: var(--bg); border-radius: 24px 24px 0 0; padding: 20px 16px 28px; max-height: 88%; overflow-y: auto; transform: translateY(105%); transition: transform .28s; box-shadow: 0 -20px 50px rgba(29,27,46,.3); gap: 16px; }
@@ -235,17 +266,25 @@ svg { display: block; flex: none; }
   .scrim.open { display: block; }
   .nav { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
 }
-@media (min-width: 761px) { .scrim, .ctrl .closer { display: none; } }
+@media (min-width: 761px) { .scrim, .ctrl .closer, .ctrl .credit { display: none; } }
 .ctrl .closer { align-self: stretch; }
 </style>
 </head>
 <body>
+<header class="ek-head">
+  <a class="ek-brand" href="https://ekizyazilim.com" target="_blank" rel="noopener"><svg width="38" height="38" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#e58a5c"/><g transform="translate(50 50) scale(0.58) translate(-51.8 -50)" fill="#141413"><path d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></g></svg>Ekiz Yazılım</a>
+  <a class="ek-web" href="https://ekizyazilim.com" target="_blank" rel="noopener">ekizyazilim.com</a>
+</header>
+<svg class="ek-mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#141413" d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></svg>
+<footer class="ek-foot"><span>Bu bir tasarım örneğidir. Bilgiler temsilidir.</span><span><b>Ekiz Yazılım</b> · +90 551 599 81 56 · ekizyazilim.com</span></footer>
 <div class="wrap">
   <aside class="ctrl" id="ctrl"></aside>
+  <div class="phone-wrap"><div class="ek-glow"></div>
   <div class="phone"><div class="screen">
-    <div class="topbar"><span class="dm">DEMO</span><span id="tb-role"></span><button data-act="sheet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Modüller</button></div>
+    <div class="topbar"><span class="dm"><svg width="18" height="18" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#e58a5c"/><g transform="translate(50 50) scale(0.58) translate(-51.8 -50)" fill="#141413"><path d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></g></svg>DEMO</span><span id="tb-role"></span><button data-act="sheet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Modüller</button></div>
     <div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative"></div>
   </div></div>
+  </div>
 </div>
 <div class="scrim" id="scrim" data-act="sheet"></div>
 
@@ -660,7 +699,7 @@ render();
 /* fit the phone frame to short desktop screens */
 function fit() {
   const ph = document.querySelector('.phone');
-  ph.style.zoom = innerWidth > 760 ? Math.min(1, (innerHeight - 40) / 812) : 1;
+  ph.style.zoom = innerWidth > 760 ? Math.min(1, (innerHeight - 150) / 812) : 1;
 }
 addEventListener('resize', fit); fit();
 </script>
