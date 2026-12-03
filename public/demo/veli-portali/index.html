@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veli Portalı · Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #eef0f7; --app: #f7f7fc; --card: #ffffff; --ink: #1d1b2e; --muted: #6f6c85; --line: #e6e5f0;
+  --pri: #5b57e0; --pri-soft: #ecebfd; --mint: #2fb88f; --mint-soft: #e2f6ef; --coral: #f2705f; --coral-soft: #fde9e6;
+  --sun: #f5b93c; --sun-soft: #fdf3dc; --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { font-family: "Nunito", system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+svg { display: block; flex: none; }
+
+/* layout */
+.wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 32px; }
+.ctrl { width: 300px; display: flex; flex-direction: column; gap: 22px; }
+.ctrl .tag { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pri); }
+.ctrl h1 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+.ctrl h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #fff; padding: 6px; border-radius: 16px; border: 1px solid var(--line); }
+.roles button { padding: 10px 4px; border-radius: 11px; font-weight: 800; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.roles button small { font-size: 11px; font-weight: 600; }
+.roles button.on { background: var(--pri); color: #fff; }
+.roles button:disabled { opacity: .4; cursor: not-allowed; }
+.mods { display: flex; flex-direction: column; gap: 8px; }
+.mod { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; text-align: left; width: 100%; }
+.mod .mi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--pri-soft); color: var(--pri); }
+.mod b { display: block; font-size: 14px; font-weight: 800; line-height: 1.2; }
+.mod span.sub { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.mod .tg { margin-left: auto; width: 40px; height: 24px; border-radius: 99px; background: #d9d8e6; position: relative; flex: none; transition: background .2s; }
+.mod .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.mod.on .tg { background: var(--mint); }
+.mod.on .tg::after { transform: translateX(16px); }
+.mod.core { opacity: .75; cursor: default; }
+.mod:not(.on) .mi { background: #f0f0f5; color: #a9a7ba; }
+.credit { font-size: 12px; color: var(--muted); font-weight: 600; }
+.credit b { color: var(--ink); }
+
+.phone { width: 390px; height: 812px; border-radius: 52px; background: #1d1b2e; padding: 11px; box-shadow: 0 40px 80px -20px rgba(29,27,46,.35); flex: none; }
+.screen { width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--app); position: relative; display: flex; flex-direction: column; }
+.topbar { display: none; }
+
+/* app chrome */
+.ah { padding: 46px 20px 12px; display: flex; align-items: center; gap: 10px; background: var(--app); }
+.ah .logo { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, var(--pri), #8f6cf0); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; }
+.ah .tt { font-weight: 900; font-size: 17px; letter-spacing: -.01em; line-height: 1.1; }
+.ah .tt small { display: block; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+.ah .right { margin-left: auto; display: flex; gap: 8px; }
+.ibtn { width: 40px; height: 40px; border-radius: 13px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+.ibtn .dot { position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); border: 2px solid #fff; }
+.body { flex: 1; overflow-y: auto; padding: 4px 18px 24px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: none; }
+.body::-webkit-scrollbar { display: none; }
+.nav { display: flex; background: #fff; border-top: 1px solid var(--line); padding: 8px 8px 22px; }
+.nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 800; color: #a9a7ba; padding: 4px 0; position: relative; }
+.nav button.on { color: var(--pri); }
+.nav .badge { position: absolute; top: 0; left: calc(50% + 6px); background: var(--coral); color: #fff; font-size: 10px; min-width: 17px; height: 17px; border-radius: 9px; display: grid; place-items: center; padding: 0 4px; }
+
+.h3 { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin: 4px 2px -4px; display: flex; justify-content: space-between; align-items: center; }
+.h3 button { color: var(--pri); font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 800; }
+.card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); padding: 14px; }
+.hello { font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+.kids { display: flex; gap: 8px; }
+.kid { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-weight: 800; font-size: 14px; }
+.kid .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; }
+.kid.on { border-color: var(--pri); box-shadow: 0 0 0 2px var(--pri-soft); }
+
+.banner { display: flex; align-items: center; gap: 12px; background: var(--pri); color: #fff; border-radius: var(--radius); padding: 13px 14px; text-align: left; width: 100%; }
+.banner .bi { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+.banner b { display: block; font-size: 15px; }
+.banner span { font-size: 13px; opacity: .85; font-weight: 600; }
+
+.pkg { display: flex; align-items: center; gap: 16px; }
+.ring { position: relative; width: 92px; height: 92px; flex: none; }
+.ring .n { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1; }
+.ring .n b { font-size: 26px; font-weight: 900; display: block; }
+.ring .n small { font-size: 11px; color: var(--muted); font-weight: 700; }
+.pkg .info b { font-size: 17px; font-weight: 900; display: block; }
+.pkg .info span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; margin-top: 8px; }
+.pill.ok { background: var(--mint-soft); color: #198363; }
+.pill.wait { background: var(--sun-soft); color: #a06d08; }
+.pill.low { background: var(--coral-soft); color: #c2412f; }
+
+.lesson { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; }
+.lesson .day { width: 50px; height: 54px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; line-height: 1; }
+.lesson .day b { font-size: 20px; font-weight: 900; }
+.lesson .day small { font-size: 11px; font-weight: 800; margin-top: 3px; }
+.lesson .mid { flex: 1; min-width: 0; }
+.lesson .mid b { display: block; font-size: 15px; font-weight: 800; }
+.lesson .mid span { display: block; font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lesson .ics { display: flex; gap: 5px; margin-top: 5px; color: var(--muted); }
+.lesson .ics i { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; border-radius: 7px; background: #f2f2f8; }
+.new { background: var(--coral); color: #fff; font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 6px; letter-spacing: .04em; }
+.chev { color: #c4c2d3; }
+
+.hw { display: flex; align-items: center; gap: 12px; }
+.hw .gi { width: 46px; height: 46px; border-radius: 14px; background: var(--sun-soft); color: #c98c0c; display: grid; place-items: center; flex: none; }
+.hw .mid { flex: 1; }
+.hw .mid b { display: block; font-size: 15px; font-weight: 800; }
+.hw .mid span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.btn { background: var(--pri); color: #fff; font-weight: 800; border-radius: 13px; padding: 11px 16px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.btn.sm { padding: 8px 12px; font-size: 13px; border-radius: 11px; }
+.btn.full { width: 100%; padding: 14px; font-size: 15px; }
+.btn.ghost { background: var(--pri-soft); color: var(--pri); }
+.btn.mint { background: var(--mint); }
+.btn:disabled { background: #cfcde0; cursor: not-allowed; }
+.done-tag { font-size: 12px; font-weight: 800; color: #198363; background: var(--mint-soft); padding: 6px 10px; border-radius: 10px; display: inline-flex; gap: 4px; align-items: center; }
+
+/* report detail */
+.hero { border-radius: 0 0 28px 28px; padding: 46px 20px 22px; color: #fff; }
+.hero .back { width: 40px; height: 40px; border-radius: 13px; background: rgba(255,255,255,.2); display: grid; place-items: center; color: #fff; margin-bottom: 14px; }
+.hero small { font-size: 13px; font-weight: 800; opacity: .85; }
+.hero h2 { font-size: 26px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin: 4px 0 6px; }
+.hero span { font-size: 14px; font-weight: 700; opacity: .9; }
+.sum li { list-style: none; display: flex; gap: 10px; font-size: 14px; line-height: 1.4; font-weight: 600; padding: 6px 0; }
+.sum li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pri); margin-top: 6px; flex: none; }
+.ctitle { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; margin-bottom: 6px; }
+.ctitle .tag { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--pri); background: var(--pri-soft); padding: 3px 8px; border-radius: 7px; display: inline-flex; gap: 3px; align-items: center; }
+.audio { display: flex; align-items: center; gap: 12px; }
+.pbtn { width: 46px; height: 46px; border-radius: 50%; background: var(--pri); color: #fff; display: grid; place-items: center; flex: none; }
+.wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 36px; }
+.wave i { flex: 1; border-radius: 2px; background: #d6d4ea; }
+.wave i.p { background: var(--pri); }
+.audio .tm { font-size: 13px; font-weight: 800; color: var(--muted); width: 38px; text-align: right; }
+.vid { border-radius: 14px; height: 180px; position: relative; overflow: hidden; display: grid; place-items: center; color: #fff; }
+.vid .pl { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.25); backdrop-filter: blur(4px); display: grid; place-items: center; }
+.vid .vbar { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); }
+.vid .vbar i { display: block; height: 100%; width: 0; border-radius: 3px; background: #fff; }
+.vid .vt { position: absolute; right: 12px; top: 12px; font-size: 12px; font-weight: 800; background: rgba(0,0,0,.3); padding: 3px 8px; border-radius: 7px; }
+.vid .board { position: absolute; left: 18px; top: 18px; font-size: 22px; font-weight: 900; opacity: .35; line-height: 1.2; text-align: left; }
+
+/* calendar */
+.cal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-h b { font-weight: 900; font-size: 16px; }
+.cal-h button { width: 32px; height: 32px; border-radius: 10px; background: #f2f2f8; display: grid; place-items: center; }
+.cal-h button:disabled { opacity: .3; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal .wd { font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+.cal .d { height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #b9b7c9; position: relative; }
+.cal .d.has { color: var(--ink); background: var(--pri-soft); font-weight: 900; }
+.cal .d.has::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--pri); }
+.cal .d.sel { background: var(--pri); color: #fff; }
+.cal .d.sel::after { background: #fff; }
+
+/* forms */
+.field label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+.field input { width: 100%; padding: 13px 14px; border-radius: 13px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; outline: none; }
+.field input:focus { border-color: var(--pri); }
+.rec { display: flex; align-items: center; gap: 14px; }
+.mic { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; flex: none; }
+.mic.live { animation: pulse 1.2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(242,112,95,.5); } 100% { box-shadow: 0 0 0 16px rgba(242,112,95,0); } }
+.rec b { display: block; font-weight: 900; font-size: 16px; }
+.rec span { font-size: 13px; color: var(--muted); font-weight: 700; }
+.prog { height: 8px; border-radius: 4px; background: #ececf5; overflow: hidden; margin-top: 8px; }
+.prog i { display: block; height: 100%; background: var(--mint); width: 0; border-radius: 4px; transition: width .15s; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 12px; border-radius: 11px; background: #fff; border: 1px solid var(--line); font-weight: 800; font-size: 13px; }
+.chip.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.row .mid { flex: 1; min-width: 0; }
+.row .mid b { display: block; font-weight: 800; font-size: 15px; }
+.row .mid span { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.bar { height: 7px; border-radius: 4px; background: #ececf5; overflow: hidden; margin-top: 7px; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--pri); }
+.bar i.low { background: var(--coral); }
+.av2 { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-weight: 900; flex: none; }
+.sep { height: 1px; background: var(--line); margin: 10px 0; }
+.tabs { display: flex; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+.tabs button { flex: 1; padding: 9px; border-radius: 10px; font-weight: 800; font-size: 13px; color: var(--muted); }
+.tabs button.on { background: var(--pri-soft); color: var(--pri); }
+
+/* login */
+.login { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 30px 26px; gap: 14px; background: linear-gradient(180deg, var(--pri-soft), var(--app) 60%); }
+.login .big { width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, var(--pri), #8f6cf0); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 30px; margin-bottom: 6px; }
+.login h2 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
+.login p { color: var(--muted); font-weight: 700; margin-top: -8px; margin-bottom: 8px; }
+
+/* overlays */
+.ov { position: absolute; inset: 0; background: rgba(29,27,46,.45); display: flex; align-items: flex-end; z-index: 20; animation: fade .2s; }
+.sheet { background: var(--app); width: 100%; border-radius: 26px 26px 0 0; padding: 20px 18px 30px; max-height: 85%; overflow-y: auto; animation: up .25s; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: #d6d4e6; margin: -6px auto 14px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+.game { text-align: center; padding: 8px 4px; }
+.game .gh { font-size: 13px; font-weight: 800; color: #c98c0c; letter-spacing: .08em; text-transform: uppercase; }
+.game h3 { font-size: 20px; font-weight: 900; margin: 6px 0 16px; line-height: 1.25; }
+.game .art { font-size: 54px; margin-bottom: 8px; }
+.game .opts { display: grid; gap: 10px; }
+.game .opt { padding: 14px; border-radius: 14px; background: #fff; border: 2px solid var(--line); font-weight: 900; font-size: 18px; }
+.game .opt.right { border-color: var(--mint); background: var(--mint-soft); color: #198363; }
+.game .opt.wrong { border-color: var(--coral); background: var(--coral-soft); color: #c2412f; }
+.notif { display: flex; gap: 12px; align-items: flex-start; padding: 10px 2px; }
+.notif .ni { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.notif b { display: block; font-weight: 800; font-size: 14px; }
+.notif span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 96px; z-index: 30; background: var(--ink); color: #fff; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; animation: drop .3s; box-shadow: 0 14px 30px -10px rgba(29,27,46,.5); }
+.toast .ti { width: 28px; height: 28px; border-radius: 9px; background: var(--mint); display: grid; place-items: center; flex: none; }
+@keyframes drop { from { transform: translateY(-16px); opacity: 0; } }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--pri-soft); border-top-color: var(--pri); animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.okbig { text-align: center; padding: 26px 10px 6px; }
+.okbig .oi { width: 74px; height: 74px; border-radius: 50%; background: var(--mint); color: #fff; display: grid; place-items: center; margin: 0 auto 14px; }
+.okbig h3 { font-size: 22px; font-weight: 900; }
+.okbig p { color: var(--muted); font-weight: 700; margin-top: 4px; }
+.empty { text-align: center; color: var(--muted); font-weight: 700; padding: 30px 10px; }
+
+.flash { animation: flash 1.8s ease; }
+@keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px var(--sun), 0 0 0 9px rgba(245,185,60,.25); } 100% { box-shadow: 0 0 0 0 rgba(245,185,60,0); } }
+
+/* phone-width: app fills the screen, controls move into a sheet */
+@media (max-width: 760px) {
+  .wrap { display: block; padding: 0; height: 100%; }
+  .phone { width: 100%; height: 100%; border-radius: 0; padding: 0; box-shadow: none; background: var(--app); }
+  .screen { border-radius: 0; }
+  .topbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; flex: none; }
+  .topbar .dm { color: var(--sun); letter-spacing: .1em; font-size: 11px; }
+  .topbar button { margin-left: auto; background: rgba(255,255,255,.14); color: #fff; padding: 7px 12px; border-radius: 10px; font-weight: 800; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .ah, .hero { padding-top: 16px; }
+  .ctrl { position: fixed; inset: auto 0 0 0; width: auto; z-index: 50; background: var(--bg); border-radius: 24px 24px 0 0; padding: 20px 16px 28px; max-height: 88%; overflow-y: auto; transform: translateY(105%); transition: transform .28s; box-shadow: 0 -20px 50px rgba(29,27,46,.3); gap: 16px; }
+  .ctrl.open { transform: none; }
+  .ctrl .intro h1 { font-size: 22px; }
+  .scrim { position: fixed; inset: 0; background: rgba(29,27,46,.4); z-index: 40; display: none; }
+  .scrim.open { display: block; }
+  .nav { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 761px) { .scrim, .ctrl .closer { display: none; } }
+.ctrl .closer { align-self: stretch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="ctrl" id="ctrl"></aside>
+  <div class="phone"><div class="screen">
+    <div class="topbar"><span class="dm">DEMO</span><span id="tb-role"></span><button data-act="sheet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Modüller</button></div>
+    <div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative"></div>
+  </div></div>
+</div>
+<div class="scrim" id="scrim" data-act="sheet"></div>
+
+<script>
+/* ---------- icons ---------- */
+const P = {
+  home: '<path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  game: '<rect x="2" y="7" width="20" height="12" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14.5h.01"/>',
+  box: '<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  play: '<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>',
+  chev: '<path d="M9 18l6-6-6-6"/>',
+  upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+  users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+  wallet: '<rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/>',
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2M5 5h14l3 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+  spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const ic = (n, s = 20, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+/* ---------- data ---------- */
+const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DAYS = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const SUBJ = {
+  'Matematik': { c: '#5b57e0', g: 'linear-gradient(135deg,#5b57e0,#8f6cf0)', soft: '#ecebfd', t: 'Ayşe Öğretmen', board: '½ + ¼ = ?' },
+  'Fen Bilimleri': { c: '#2fb88f', g: 'linear-gradient(135deg,#25a67f,#5fd3a9)', soft: '#e2f6ef', t: 'Selin Öğretmen', board: 'H₂O · kuvvet' },
+  'İngilizce': { c: '#f2705f', g: 'linear-gradient(135deg,#ef6a58,#f7a072)', soft: '#fde9e6', t: 'Can Öğretmen', board: 'apple · book' }
+};
+const GAMES = {
+  'Kesir Pizzası': { art: '🍕', q: 'Pizzanın ½\'si ve ¼\'ü yendi. Toplam ne kadarı yendi?', o: ['¾', '2⁄6', '⅛'], a: 0 },
+  'Çarpım Yarışı': { art: '🏎️', q: '7 × 8 kaçtır?', o: ['54', '56', '63'], a: 1 },
+  'Saat Avı': { art: '⏰', q: '1 saat 15 dakika kaç dakikadır?', o: ['65', '75', '115'], a: 1 },
+  'Besin Dedektifi': { art: '🥕', q: 'Hangisi vitamin bakımından en zengindir?', o: ['Havuç', 'Şeker', 'Cips'], a: 0 },
+  'Kuvvet Parkuru': { art: '🧲', q: 'Hangisi bir kuvvet örneğidir?', o: ['Kapıyı itmek', 'Uyumak', 'Düşünmek'], a: 0 },
+  'Word Match': { art: '🍎', q: '"Apple" ne demek?', o: ['Armut', 'Elma', 'Muz'], a: 1 }
+};
+const GOOD = ['Soruları hızlı ve doğru çözdü.', 'Derse çok iyi katıldı, merak edip soru sordu.', 'Bir önceki derse göre belirgin ilerleme var.', 'Ders boyunca dikkati yüksekti.'];
+const WORK = ['İşlem adımlarını yazmayı atlıyor, bunun üzerinde duracağız.', 'Problemleri okurken acele ediyor.', 'Birkaç soruda tekrar desteğe ihtiyaç duydu.', 'Yeni kavramları evde bir kez tekrar etmesi iyi olur.'];
+
+const KIDS = {
+  elif: { name: 'Elif Kaya', short: 'Elif', grade: '4. sınıf', col: '#5b57e0', parent: 'Zeynep Kaya', total: 40, base: 0, pays: [{ l: '1. taksit', ok: true, d: '2 Ekim' }, { l: '2. taksit', ok: false, d: 'Son tarih 15 Aralık' }] },
+  deniz: { name: 'Deniz Kaya', short: 'Deniz', grade: '6. sınıf', col: '#f2705f', parent: 'Zeynep Kaya', total: 20, base: 0, pays: [{ l: 'Nakit', ok: true, d: '6 Ekim' }] },
+  ali: { name: 'Ali Demir', short: 'Ali', grade: '5. sınıf', col: '#2fb88f', parent: 'Hakan Demir', total: 40, base: 29, pays: [{ l: '1. taksit', ok: true, d: '1 Ekim' }, { l: '2. taksit', ok: true, d: '1 Kasım' }] },
+  ece: { name: 'Ece Yıldız', short: 'Ece', grade: '3. sınıf', col: '#f5b93c', parent: 'Merve Yıldız', total: 20, base: 18, pays: [{ l: 'Nakit', ok: false, d: 'Bekliyor' }] }
+};
+
+let LID = 0;
+const L = [];
+function add(c, d, subj, topic, hw, extra = {}) {
+  const i = LID++;
+  L.push(Object.assign({ id: i, c, d, subj, topic, t: SUBJ[subj].t, voice: ['2:14', '1:48', '3:02', '2:35'][i % 4], vid: ['48 dk', '45 dk', '50 dk', '47 dk'][i % 4],
+    sum: [topic + ' konusunu örneklerle çalıştık.', GOOD[i % 4], WORK[(i + 1) % 4]], hw: hw || null, hwDone: false, isNew: false, st: 'ok' }, extra));
+}
+[['2026-10-06','Matematik','Doğal sayılar'],['2026-10-09','Fen Bilimleri','Besinlerimiz','Besin Dedektifi'],['2026-10-13','Matematik','Kesirler','Kesir Pizzası'],
+ ['2026-10-16','Fen Bilimleri','Kuvvetin etkileri'],['2026-10-20','Matematik','Kesirlerde karşılaştırma'],['2026-10-23','Fen Bilimleri','Kuvvetin etkileri','Kuvvet Parkuru'],
+ ['2026-10-27','Matematik','Çarpma işlemi','Çarpım Yarışı'],['2026-10-30','Fen Bilimleri','Maddenin özellikleri'],['2026-11-03','Matematik','Bölme işlemi'],
+ ['2026-11-06','Fen Bilimleri','Maddenin hâlleri'],['2026-11-10','Matematik','Zaman ölçme','Saat Avı'],['2026-11-13','Fen Bilimleri','Işık ve ses'],
+ ['2026-11-17','Matematik','Geometrik cisimler'],['2026-11-20','Fen Bilimleri','Işık kirliliği'],['2026-11-24','Matematik','Problem çözme'],
+ ['2026-11-27','Fen Bilimleri','Besin zinciri'],['2026-12-01','Matematik','Kesir problemleri','Kesir Pizzası']].forEach(r => add('elif', r[0], r[1], r[2], r[3]));
+[['2026-10-08','Animals'],['2026-10-22','Daily routines','Word Match'],['2026-11-05','At the market'],['2026-11-19','Hobbies','Word Match']].forEach(r => add('deniz', r[0], 'İngilizce', r[1], r[2]));
+L.forEach(l => { if (l.d < '2026-11-01' && l.hw) l.hwDone = true; });
+L.find(l => l.c === 'elif' && l.d === '2026-12-01').isNew = true;
+add('deniz', '2026-12-02', 'İngilizce', 'Weather', 'Word Match', { st: 'pending' });
+add('ali', '2026-12-02', 'Matematik', 'Kesirlerde toplama', 'Kesir Pizzası', { st: 'pending' });
+
+/* ---------- state ---------- */
+const S = {
+  role: 'veli',
+  mods: { ogretmen: true, ozet: true, paket: true, odev: true, bildirim: true },
+  veli: { logged: false, tab: 'home', child: 'elif', rep: null, cal: 10, day: null, notif: false, game: null, pick: null, seen: false },
+  up: { who: null, rec: 'idle', sec: 0, vid: 0, vidName: '', hw: true, sent: false, summ: false, kid: 'elif' },
+  adm: { tab: 'onay', open: null },
+  toast: null, sheet: false
+};
+const MODS = [
+  { k: 'core', n: 'Ders raporları', s: 'Veli girişi · tarih tarih rapor ve video', i: 'doc' },
+  { k: 'ogretmen', n: 'Öğretmen yükleme ve onay', s: 'Öğretmen yükler, siz onaylarsınız', i: 'upload' },
+  { k: 'ozet', n: 'Sesli rapor özeti', s: 'Ses kaydı otomatik yazıya döner', i: 'spark' },
+  { k: 'paket', n: 'Ders paketi ve ödeme', s: 'Kalan ders · taksit durumu', i: 'box' },
+  { k: 'odev', n: 'Ödev oyunları', s: 'Oyunlar ödev olarak veliye gider', i: 'game' },
+  { k: 'bildirim', n: 'Bildirimler', s: 'Yeni rapor gelince haber verir', i: 'bell' }
+];
+const ROLES = [{ k: 'veli', n: 'Veli' }, { k: 'ogretmen', n: 'Öğretmen' }, { k: 'yonetici', n: 'Yönetici' }];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = s => { const x = dt(s); return x.getDate() + ' ' + MONTHS[x.getMonth()] + ' ' + DAYS[x.getDay()]; };
+const short = s => { const x = dt(s); return x.getDate() + ' ' + MONTHS[x.getMonth()]; };
+const used = k => KIDS[k].base + L.filter(l => l.c === k && l.st === 'ok').length;
+const left = k => Math.max(0, KIDS[k].total - used(k));
+const lessonsOf = k => L.filter(l => l.c === k && l.st === 'ok').sort((a, b) => b.d.localeCompare(a.d));
+const pending = () => L.filter(l => l.st === 'pending');
+const M = S.mods;
+let timers = {};
+function clearT(k) { if (timers[k]) { clearInterval(timers[k]); delete timers[k]; } }
+function toast(msg) { S.toast = msg; render(); clearTimeout(timers.toast); timers.toast = setTimeout(() => { S.toast = null; render(); }, 2400); }
+
+function ring(k, size = 92) {
+  const tot = KIDS[k].total, l = left(k), r = 40, C = 2 * Math.PI * r, frac = l / tot;
+  const col = l <= 3 ? 'var(--coral)' : 'var(--pri)';
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="#ececf5" stroke-width="10"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * frac} ${C}" transform="rotate(-90 48 48)"/></svg><div class="n"><div><b>${l}</b><small>ders kaldı</small></div></div></div>`;
+}
+function payPill(k) {
+  const p = KIDS[k].pays, ok = p.every(x => x.ok);
+  return ok ? `<span class="pill ok">${ic('check', 13, 3)}Ödeme tamamlandı</span>` : `<span class="pill wait">${p.filter(x => x.ok).length}/${p.length} ödeme yapıldı</span>`;
+}
+function lessonRow(l) {
+  const s = SUBJ[l.subj], x = dt(l.d);
+  return `<button class="card lesson" data-act="rep" data-id="${l.id}">
+    <div class="day" style="background:${s.soft};color:${s.c}"><b>${x.getDate()}</b><small>${MONTHS[x.getMonth()].slice(0, 3)}</small></div>
+    <div class="mid"><b>${l.subj}</b><span>${l.topic} · ${l.t}</span>
+      <div class="ics"><i>${ic('mic', 13)}</i><i>${ic('video', 13)}</i>${M.ozet ? `<i data-mod="ozet">${ic('spark', 13)}</i>` : ''}${M.odev && l.hw ? `<i data-mod="odev" style="background:var(--sun-soft);color:#c98c0c">${ic('game', 13)}</i>` : ''}</div></div>
+    ${l.isNew ? '<span class="new">YENİ</span>' : `<span class="chev">${ic('chev', 18)}</span>`}
+  </button>`;
+}
+function hwRow(l) {
+  return `<div class="card hw" data-mod="odev"><div class="gi" style="font-size:24px">${GAMES[l.hw].art}</div>
+    <div class="mid"><b>${l.hw}</b><span>${l.subj} · ${short(l.d)}</span></div>
+    ${l.hwDone ? `<span class="done-tag">${ic('check', 13, 3)}Tamam</span>` : `<button class="btn sm" data-act="game" data-id="${l.id}">Oyna</button>`}</div>`;
+}
+function wave(n = 34, seed = 3) { let o = ''; for (let i = 0; i < n; i++) { const h = 20 + Math.abs(Math.sin(i * 1.7 + seed) * 70) + (i % 3) * 5; o += `<i style="height:${Math.min(100, h)}%"></i>`; } return o; }
+
+/* ---------- control panel ---------- */
+function renderCtrl() {
+  const c = $('#ctrl');
+  c.className = 'ctrl' + (S.sheet ? ' open' : '');
+  $('#scrim').className = 'scrim' + (S.sheet ? ' open' : '');
+  $('#tb-role').textContent = ROLES.find(r => r.k === S.role).n + ' görünümü';
+  c.innerHTML = `
+    <div class="intro"><div class="tag">Demo</div><h1>Veli Portalı</h1></div>
+    <div><h2>Görünüm</h2><div class="roles">${ROLES.map(r => {
+      const dis = r.k === 'ogretmen' && !M.ogretmen;
+      return `<button class="${S.role === r.k ? 'on' : ''}" data-act="role" data-k="${r.k}" ${dis ? 'disabled' : ''}>${r.n}${dis ? '<small>kapalı</small>' : ''}</button>`;
+    }).join('')}</div></div>
+    <div><h2>Modüller</h2><div class="mods">${MODS.map(m => {
+      const on = m.k === 'core' || M[m.k];
+      return `<button class="mod ${on ? 'on' : ''} ${m.k === 'core' ? 'core' : ''}" data-act="mod" data-k="${m.k}"><span class="mi">${ic(m.i, 18)}</span><span><b>${m.n}</b><span class="sub">${m.s}</span></span><span class="tg"></span></button>`;
+    }).join('')}</div></div>
+    <button class="btn full closer" data-act="sheet">Uygula</button>
+    <div class="credit">Hazırlayan: <b>Ekiz Yazılım</b></div>`;
+}
+
+/* ---------- veli ---------- */
+function veli() {
+  const V = S.veli;
+  if (!V.logged) return `<div class="login">
+    <div class="big">D</div><h2>Ders Defteri</h2><p>Veli girişi</p>
+    <div class="field"><label>Telefon</label><input value="0532 000 00 00"></div>
+    <div class="field"><label>Şifre</label><input type="password" value="demo1234"></div>
+    <button class="btn full" data-act="login">Giriş yap</button></div>`;
+  if (V.rep !== null) return report(L.find(l => l.id === V.rep));
+  const k = V.child, kid = KIDS[k], ls = lessonsOf(k);
+  const newOnes = ls.filter(l => l.isNew);
+  const tabs = [{ k: 'home', n: 'Ana sayfa', i: 'home' }, { k: 'ders', n: 'Dersler', i: 'cal' }];
+  if (M.odev) tabs.push({ k: 'odev', n: 'Ödevler', i: 'game', b: ls.filter(l => l.hw && !l.hwDone).length });
+  if (M.paket) tabs.push({ k: 'paket', n: 'Paket', i: 'box' });
+  let body = '';
+  if (V.tab === 'home') {
+    body = `<div class="hello">Merhaba Zeynep Hanım 👋</div>
+      <div class="kids">${['elif', 'deniz'].map(x => `<button class="kid ${x === k ? 'on' : ''}" data-act="kid" data-k="${x}"><span class="av" style="background:${KIDS[x].col}">${KIDS[x].short[0]}</span>${KIDS[x].short}</button>`).join('')}</div>
+      ${M.bildirim && newOnes.length ? `<button class="banner" data-mod="bildirim" data-act="rep" data-id="${newOnes[0].id}"><span class="bi">${ic('bell', 20)}</span><span><b>Yeni ders raporu</b><span>${short(newOnes[0].d)} · ${newOnes[0].subj}</span></span></button>` : ''}
+      ${M.paket ? `<div class="card pkg" data-mod="paket">${ring(k)}<div class="info"><b>${kid.total} derslik paket</b><span>${used(k)} ders yapıldı</span><br>${payPill(k)}</div></div>` : ''}
+      <div class="h3">Son dersler <button data-act="tab" data-k="ders">Tümü</button></div>
+      ${ls.slice(0, 3).map(lessonRow).join('') || '<div class="empty">Henüz ders yok</div>'}
+      ${M.odev && ls.some(l => l.hw && !l.hwDone) ? `<div class="h3" data-mod="odev">Ödevler</div>${ls.filter(l => l.hw && !l.hwDone).slice(0, 2).map(hwRow).join('')}` : ''}`;
+  } else if (V.tab === 'ders') {
+    body = `<div class="hello" style="font-size:20px">${kid.short}'in dersleri</div>${calendar(k)}
+      ${(() => { const list = V.day ? ls.filter(l => l.d === V.day) : ls.filter(l => dt(l.d).getMonth() === V.cal);
+        return `<div class="h3">${V.day ? fmt(V.day) : MONTHS[V.cal]} ${V.day ? '<button data-act="day" data-k="">Tüm ay</button>' : ''}</div>` + (list.map(lessonRow).join('') || '<div class="empty">Bu tarihte ders yok</div>'); })()}`;
+  } else if (V.tab === 'odev') {
+    const hs = ls.filter(l => l.hw);
+    body = `<div class="hello" style="font-size:20px">Ödev oyunları</div>
+      ${hs.filter(l => !l.hwDone).length ? `<div class="h3">Bekleyen</div>${hs.filter(l => !l.hwDone).map(hwRow).join('')}` : ''}
+      ${hs.filter(l => l.hwDone).length ? `<div class="h3">Tamamlanan</div>${hs.filter(l => l.hwDone).map(hwRow).join('')}` : ''}
+      ${hs.length ? '' : '<div class="empty">Ödev yok</div>'}`;
+  } else if (V.tab === 'paket') {
+    body = `<div class="hello" style="font-size:20px">Paket ve ödeme</div>
+      <div class="card" data-mod="paket" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px">${ring(k, 150)}
+        <div style="font-weight:900;font-size:17px">${kid.total} derslik paket</div><div style="color:var(--muted);font-weight:700;font-size:14px">${used(k)} ders yapıldı · ${left(k)} ders kaldı</div></div>
+      <div class="h3">Ödemeler</div>
+      <div class="card" data-mod="paket">${kid.pays.map((p, i) => `${i ? '<div class="sep"></div>' : ''}<div class="row"><div class="av2" style="background:${p.ok ? 'var(--mint)' : 'var(--sun)'}">${ic(p.ok ? 'check' : 'wallet', 18, 2.6)}</div><div class="mid"><b>${p.l}</b><span>${p.d}</span></div><span class="pill ${p.ok ? 'ok' : 'wait'}" style="margin:0">${p.ok ? 'Ödendi' : 'Bekliyor'}</span></div>`).join('')}</div>`;
+  }
+  return `<div class="ah"><div class="logo">D</div><div class="tt">Ders Defteri<small>${kid.name} · ${kid.grade}</small></div>
+    <div class="right">${M.bildirim ? `<button class="ibtn" data-mod="bildirim" data-act="notif">${ic('bell', 19)}${newOnes.length ? '<span class="dot"></span>' : ''}</button>` : ''}</div></div>
+    <div class="body">${body}</div>
+    <div class="nav">${tabs.map(t => `<button class="${V.tab === t.k ? 'on' : ''}" data-act="tab" data-k="${t.k}" ${t.k === 'odev' ? 'data-mod="odev"' : t.k === 'paket' ? 'data-mod="paket"' : ''}>${ic(t.i, 22)}${t.n}${t.b ? `<span class="badge">${t.b}</span>` : ''}</button>`).join('')}</div>
+    ${V.notif ? notifSheet() : ''}${V.game !== null ? gameSheet() : ''}`;
+}
+function calendar(k) {
+  const V = S.veli, y = 2026, m = V.cal, first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate();
+  const off = (first.getDay() + 6) % 7, days = new Set(lessonsOf(k).map(l => l.d));
+  let g = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < off; i++) g += '<div></div>';
+  for (let d = 1; d <= n; d++) {
+    const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, has = days.has(key);
+    g += has ? `<button class="d has ${V.day === key ? 'sel' : ''}" data-act="day" data-k="${key}">${d}</button>` : `<div class="d">${d}</div>`;
+  }
+  return `<div class="card"><div class="cal-h"><button data-act="mon" data-k="-1" ${m <= 9 ? 'disabled' : ''}>${ic('back', 16)}</button><b>${MONTHS[m]} ${y}</b><button data-act="mon" data-k="1" ${m >= 11 ? 'disabled' : ''}>${ic('chev', 16)}</button></div><div class="cal">${g}</div></div>`;
+}
+function report(l) {
+  const s = SUBJ[l.subj];
+  return `<div class="hero" style="background:${s.g}"><button class="back" data-act="close-rep">${ic('back', 20)}</button>
+    <small>${fmt(l.d)}</small><h2>${l.subj}</h2><span>${l.topic} · ${l.t}</span></div>
+    <div class="body" style="padding-top:16px">
+      ${M.ozet ? `<div class="card" data-mod="ozet"><div class="ctitle">Ders özeti<span class="tag">${ic('spark', 11)}Ses kaydından</span></div><ul class="sum">${l.sum.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+      <div class="card"><div class="ctitle">Öğretmenin ses kaydı</div>
+        <div class="audio"><button class="pbtn" data-act="aplay">${ic('play', 18)}</button><div class="wave" id="wave">${wave(34, l.id)}</div><span class="tm" id="atm">${l.voice}</span></div></div>
+      <div class="card"><div class="ctitle">Ders videosu<span style="margin-left:auto;font-size:12px;color:var(--muted);font-weight:800">${l.vid}</span></div>
+        <button class="vid" data-act="vplay" style="background:${s.g};width:100%"><span class="board">${s.board}</span><span class="pl" id="vpl">${ic('play', 26)}</span><span class="vt" id="vt">00:00</span><span class="vbar"><i id="vbar"></i></span></button></div>
+      ${M.odev && l.hw ? `<div class="h3" data-mod="odev">Ödev</div>${hwRow(l)}` : ''}
+    </div>${S.veli.game !== null ? gameSheet() : ''}`;
+}
+function notifSheet() {
+  const ls = lessonsOf(S.veli.child).slice(0, 4);
+  return `<div class="ov" data-act="notif-x"><div class="sheet" data-stop><div class="grab"></div><div class="ctitle" style="font-size:18px;margin-bottom:6px">Bildirimler</div>
+    ${ls.map(l => `<button class="notif" data-act="rep" data-id="${l.id}" style="width:100%;text-align:left"><span class="ni" style="background:${SUBJ[l.subj].soft};color:${SUBJ[l.subj].c}">${ic('doc', 18)}</span><span><b>Yeni ders raporu: ${l.subj}</b><span>${short(l.d)} · ${l.t}</span></span>${l.isNew ? '<span class="new" style="margin-left:auto">YENİ</span>' : ''}</button>`).join('')}
+    ${M.odev ? `<div class="notif"><span class="ni" style="background:var(--sun-soft);color:#c98c0c">${ic('game', 18)}</span><span><b>Yeni ödev: Kesir Pizzası</b><span>1 Aralık</span></span></div>` : ''}
+    ${M.paket && KIDS[S.veli.child].pays.some(p => !p.ok) ? `<div class="notif"><span class="ni" style="background:var(--mint-soft);color:#198363">${ic('wallet', 18)}</span><span><b>Ödeme hatırlatması</b><span>${KIDS[S.veli.child].pays.find(p => !p.ok).d}</span></span></div>` : ''}
+  </div></div>`;
+}
+function gameSheet() {
+  const l = L.find(x => x.id === S.veli.game), g = GAMES[l.hw], p = S.veli.pick;
+  return `<div class="ov" data-act="game-x"><div class="sheet" data-stop><div class="grab"></div><div class="game">
+    <div class="gh">Ödev oyunu</div><div class="art">${g.art}</div><h3>${g.q}</h3>
+    <div class="opts">${g.o.map((o, i) => `<button class="opt ${p !== null && i === g.a ? 'right' : ''} ${p === i && i !== g.a ? 'wrong' : ''}" data-act="pick" data-k="${i}">${o}</button>`).join('')}</div>
+    ${p === g.a ? `<div class="okbig" style="padding-top:18px"><h3>Harika! 🎉</h3><p>Ödev tamamlandı</p></div><button class="btn full" data-act="game-x">Kapat</button>` : ''}
+  </div></div></div>`;
+}
+
+/* ---------- upload form (teacher, or admin when teacher module is off) ---------- */
+function uploadForm(asAdmin) {
+  const U = S.up, kid = KIDS[U.kid];
+  if (U.sent) {
+    return `<div class="okbig"><div class="oi">${ic('check', 36, 3)}</div><h3>${asAdmin ? 'Veliye gönderildi' : 'Onaya gönderildi'}</h3><p>${kid.name} · ${short('2026-12-03')}</p></div>
+      ${M.ozet ? `<div class="card" data-mod="ozet"><div class="ctitle">Ders özeti<span class="tag">${ic('spark', 11)}Ses kaydından</span></div>${U.summ ? `<ul class="sum"><li>Kesir problemlerini görsel modelle çözdük.</li><li>Payda eşitlemede belirgin ilerleme var.</li><li>Evde: Kesir Pizzası oyunu.</li></ul>` : `<div style="display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:700;font-size:14px;padding:6px 0"><span class="spin"></span>Özet hazırlanıyor</div>`}</div>` : ''}
+      <button class="btn full ghost" data-act="up-reset">Yeni rapor</button>`;
+  }
+  return `${asAdmin ? `<div class="h3">Öğrenci</div><div class="chips">${Object.keys(KIDS).map(k => `<button class="chip ${U.kid === k ? 'on' : ''}" data-act="up-kid" data-k="${k}">${KIDS[k].short}</button>`).join('')}</div>` :
+      `<div class="card row"><div class="av2" style="background:${kid.col}">${kid.short[0]}</div><div class="mid"><b>${kid.name}</b><span>Bugün 15:00 · Matematik</span></div></div>`}
+    <div class="card"><div class="ctitle">Ses kaydı</div><div class="rec">
+      <button class="mic ${U.rec === 'live' ? 'live' : ''}" data-act="rec" style="${U.rec === 'done' ? 'background:var(--mint)' : ''}">${ic(U.rec === 'live' ? 'stop' : U.rec === 'done' ? 'check' : 'mic', 26, 2.6)}</button>
+      <div><b id="rect">${U.rec === 'idle' ? 'Kayda başla' : (Math.floor(U.sec / 60) + ':' + String(U.sec % 60).padStart(2, '0'))}</b><span>${U.rec === 'live' ? 'Kaydediliyor' : U.rec === 'done' ? 'Kayıt hazır' : 'Dokunun ve anlatın'}</span></div></div></div>
+    <div class="card"><div class="ctitle">Ders videosu</div>
+      ${U.vid === 0 ? `<button class="btn ghost full" data-act="vid">${ic('video', 18)}Video seç</button>` :
+        `<div class="row"><div class="av2" style="background:var(--pri)">${ic('video', 18)}</div><div class="mid"><b>ders-videosu.mp4</b><span id="vidt">${U.vid >= 100 ? 'Yüklendi · 46 dk' : 'Yükleniyor %' + U.vid}</span><div class="prog"><i id="vidp" style="width:${U.vid}%"></i></div></div></div>`}</div>
+    ${M.odev ? `<div class="card" data-mod="odev"><div class="ctitle">Ödev oyunu</div><div class="field"><input value="g.co/gemini/share/kesir-pizzasi"></div></div>` : ''}
+    <button class="btn full" data-act="send" ${U.rec === 'done' ? '' : 'disabled'}>${asAdmin ? 'Veliye gönder' : 'Gönder'}</button>`;
+}
+
+/* ---------- teacher ---------- */
+function ogretmen() {
+  const U = S.up;
+  const today = [{ k: 'elif', h: '15:00' }, { k: 'ali', h: '16:30' }, { k: 'ece', h: '18:00' }];
+  let body;
+  if (U.who === null) {
+    body = `<div class="hello" style="font-size:20px">Bugünkü dersler</div>
+      ${today.map(t => `<button class="card row" data-act="pick-lesson" data-k="${t.k}" style="text-align:left;width:100%"><div class="av2" style="background:${KIDS[t.k].col}">${KIDS[t.k].short[0]}</div><div class="mid"><b>${KIDS[t.k].name}</b><span>${t.h} · Matematik</span></div>${t.k === 'elif' ? '<span class="btn sm">Rapor gönder</span>' : `<span class="chev">${ic('chev', 18)}</span>`}</button>`).join('')}`;
+  } else body = uploadForm(false);
+  return `<div class="ah">${U.who !== null ? `<button class="ibtn" data-act="up-back">${ic('back', 19)}</button>` : '<div class="logo">D</div>'}<div class="tt">Ayşe Öğretmen<small>Matematik</small></div></div>
+    <div class="body">${body}</div>`;
+}
+
+/* ---------- admin ---------- */
+function yonetici() {
+  const A = S.adm, pd = pending();
+  const tabs = [M.ogretmen ? { k: 'onay', n: 'Onay', i: 'inbox', b: pd.length } : { k: 'ekle', n: 'Rapor ekle', i: 'upload' }, { k: 'ogr', n: 'Öğrenciler', i: 'users' }];
+  if (M.paket) tabs.push({ k: 'odeme', n: 'Ödemeler', i: 'wallet' });
+  let body = '';
+  if (A.tab === 'onay') {
+    body = `<div class="hello" style="font-size:20px">Onay bekleyenler</div>` + (pd.length ? pd.map(l => {
+      const s = SUBJ[l.subj], kid = KIDS[l.c];
+      return `<div class="card" data-mod="ogretmen"><div class="row"><div class="av2" style="background:${kid.col}">${kid.short[0]}</div><div class="mid"><b>${kid.name}</b><span>${l.subj} · ${l.t} · ${short(l.d)}</span></div></div>
+        ${M.ozet ? `<div data-mod="ozet" style="margin-top:10px;background:var(--app);border-radius:12px;padding:6px 12px"><ul class="sum">${l.sum.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+        <div style="display:flex;gap:6px;margin:10px 0;color:var(--muted);font-size:12px;font-weight:800"><span class="pill" style="background:#f2f2f8;margin:0">${ic('mic', 12)} ${l.voice}</span><span class="pill" style="background:#f2f2f8;margin:0">${ic('video', 12)} ${l.vid}</span>${M.odev && l.hw ? `<span class="pill wait" data-mod="odev" style="margin:0">${ic('game', 12)} ${l.hw}</span>` : ''}</div>
+        <button class="btn full mint" data-act="approve" data-id="${l.id}">${ic('check', 18, 3)}Onayla, veliye gönder</button></div>`;
+    }).join('') : `<div class="empty">${ic('check', 30)}<br>Bekleyen rapor yok</div>`);
+  } else if (A.tab === 'ekle') {
+    body = uploadForm(true);
+  } else if (A.tab === 'ogr') {
+    body = `<div class="hello" style="font-size:20px">Öğrenciler</div>` + Object.keys(KIDS).map(k => {
+      const kid = KIDS[k], lf = left(k);
+      return `<div class="card row"><div class="av2" style="background:${kid.col}">${kid.short[0]}</div><div class="mid"><b>${kid.name}</b><span>${kid.grade} · Veli: ${kid.parent}</span>
+        ${M.paket ? `<div data-mod="paket"><div class="bar"><i class="${lf <= 3 ? 'low' : ''}" style="width:${lf / kid.total * 100}%"></i></div><span style="margin-top:4px">${lf} / ${kid.total} ders kaldı</span></div>` : ''}</div>
+        ${M.paket && lf <= 3 ? '<span class="pill low" data-mod="paket" style="margin:0">Az kaldı</span>' : ''}</div>`;
+    }).join('');
+  } else if (A.tab === 'odeme') {
+    body = `<div class="hello" style="font-size:20px">Ödemeler</div>` + Object.keys(KIDS).map(k => {
+      const kid = KIDS[k];
+      return `<div class="card" data-mod="paket"><div class="row" style="margin-bottom:6px"><div class="av2" style="background:${kid.col}">${kid.short[0]}</div><div class="mid"><b>${kid.name}</b><span>${kid.total} derslik paket</span></div></div>
+        ${kid.pays.map((p, i) => `<div class="sep"></div><div class="row"><div class="mid"><b style="font-size:14px">${p.l}</b><span>${p.d}</span></div>${p.ok ? `<span class="pill ok" style="margin:0">${ic('check', 12, 3)}Ödendi</span>` : `<button class="btn sm" data-act="pay" data-k="${k}" data-i="${i}">Ödendi işaretle</button>`}</div>`).join('')}</div>`;
+    }).join('');
+  }
+  return `<div class="ah"><div class="logo">D</div><div class="tt">Yönetim<small>Beyza Hanım</small></div></div>
+    <div class="body">${body}</div>
+    <div class="nav">${tabs.map(t => `<button class="${A.tab === t.k ? 'on' : ''}" data-act="atab" data-k="${t.k}" ${t.k === 'onay' ? 'data-mod="ogretmen"' : t.k === 'odeme' ? 'data-mod="paket"' : ''}>${ic(t.i, 22)}${t.n}${t.b ? `<span class="badge">${t.b}</span>` : ''}</button>`).join('')}</div>`;
+}
+
+/* ---------- render ---------- */
+let flashMod = null;
+function render() {
+  renderCtrl();
+  const app = $('#app');
+  const sc = app.querySelector('.body'), top = sc ? sc.scrollTop : 0;
+  app.innerHTML = (S.role === 'veli' ? veli() : S.role === 'ogretmen' ? ogretmen() : yonetici()) +
+    (S.toast ? `<div class="toast"><span class="ti">${ic('check', 16, 3)}</span>${S.toast}</div>` : '');
+  const nb = app.querySelector('.body'); if (nb && keepScroll) nb.scrollTop = top;
+  keepScroll = false;
+  if (flashMod) app.querySelectorAll(`[data-mod="${flashMod}"]`).forEach(e => e.classList.add('flash'));
+}
+let keepScroll = false;
+
+/* ---------- actions ---------- */
+function stopMedia() { clearT('audio'); clearT('video'); }
+document.addEventListener('click', e => {
+  const stop = e.target.closest('[data-stop]'), t = e.target.closest('[data-act]');
+  if (!t || (stop && !stop.contains(t))) return;
+  if (stop && t.classList.contains('ov')) return;
+  const a = t.dataset.act, k = t.dataset.k, id = t.dataset.id !== undefined ? Number(t.dataset.id) : null;
+  const V = S.veli, U = S.up;
+  flashMod = null;
+  switch (a) {
+    case 'sheet': S.sheet = !S.sheet; renderCtrl(); return;
+    case 'role': stopMedia(); S.role = k; if (k === 'veli') { V.rep = null; } break;
+    case 'mod': {
+      if (k === 'core') return;
+      M[k] = !M[k];
+      if (M[k]) flashMod = k;
+      if (!M.ogretmen && S.role === 'ogretmen') S.role = 'yonetici';
+      if (!M.ogretmen && S.adm.tab === 'onay') S.adm.tab = 'ekle';
+      if (M.ogretmen && S.adm.tab === 'ekle') S.adm.tab = 'onay';
+      if (!M.paket && (V.tab === 'paket')) V.tab = 'home';
+      if (!M.paket && S.adm.tab === 'odeme') S.adm.tab = 'ogr';
+      if (!M.odev && V.tab === 'odev') V.tab = 'home';
+      if (!M.bildirim) V.notif = false;
+      keepScroll = true;
+      if (k === 'ogretmen' && M[k]) S.role = S.role === 'veli' ? 'veli' : S.role;
+      setTimeout(() => { flashMod = null; }, 1900);
+      break;
+    }
+    case 'login': V.logged = true; break;
+    case 'kid': V.child = k; V.day = null; break;
+    case 'tab': V.tab = k; V.day = null; break;
+    case 'rep': stopMedia(); { const l = L.find(x => x.id === id); l.isNew = false; V.rep = id; V.notif = false; } break;
+    case 'close-rep': stopMedia(); V.rep = null; break;
+    case 'notif': V.notif = true; break;
+    case 'notif-x': if (e.target === t) V.notif = false; else return; break;
+    case 'game': V.game = id; V.pick = null; keepScroll = true; break;
+    case 'game-x': if (e.target === t || t.tagName === 'BUTTON') { V.game = null; V.pick = null; keepScroll = true; } else return; break;
+    case 'pick': { const g = GAMES[L.find(x => x.id === V.game).hw]; V.pick = Number(k); if (V.pick === g.a) L.find(x => x.id === V.game).hwDone = true; keepScroll = true; } break;
+    case 'mon': V.cal += Number(k); V.day = null; break;
+    case 'day': V.day = k || null; break;
+    case 'aplay': {
+      if (timers.audio) { clearT('audio'); t.innerHTML = ic('play', 18); return; }
+      t.innerHTML = ic('pause', 18);
+      const bars = [...document.querySelectorAll('#wave i')]; let i = bars.filter(b => b.classList.contains('p')).length;
+      if (i >= bars.length) { bars.forEach(b => b.classList.remove('p')); i = 0; }
+      timers.audio = setInterval(() => { if (!document.contains(t)) return clearT('audio'); if (i >= bars.length) { clearT('audio'); t.innerHTML = ic('play', 18); return; } bars[i++].classList.add('p'); const s = i * 4; const el = $('#atm'); if (el) el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 180);
+      return;
+    }
+    case 'vplay': {
+      const pl = $('#vpl');
+      if (timers.video) { clearT('video'); pl.style.display = ''; return; }
+      pl.style.display = 'none'; let p = parseFloat($('#vbar').style.width) || 0; if (p >= 100) p = 0;
+      timers.video = setInterval(() => { const b = $('#vbar'); if (!b) return clearT('video'); p += .6; if (p >= 100) { p = 100; clearT('video'); $('#vpl').style.display = ''; } b.style.width = p + '%'; const s = Math.round(p / 100 * 48 * 60); $('#vt').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 60);
+      return;
+    }
+    case 'pick-lesson': U.who = k; U.kid = k; break;
+    case 'up-back': clearT('rec'); clearT('vid'); Object.assign(U, { who: null, rec: 'idle', sec: 0, vid: 0, sent: false, summ: false }); break;
+    case 'up-kid': U.kid = k; break;
+    case 'rec': {
+      if (U.rec === 'live') { clearT('rec'); U.rec = 'done'; if (U.sec < 3) U.sec = 94; break; }
+      if (U.rec === 'done') return;
+      U.rec = 'live'; U.sec = 0; render();
+      timers.rec = setInterval(() => { U.sec++; const el = $('#rect'); if (el) el.textContent = Math.floor(U.sec / 60) + ':' + String(U.sec % 60).padStart(2, '0'); }, 1000);
+      return;
+    }
+    case 'vid': {
+      U.vid = 1; render();
+      timers.vid = setInterval(() => { U.vid = Math.min(100, U.vid + 7); const p = $('#vidp'), tx = $('#vidt'); if (p) p.style.width = U.vid + '%'; if (tx) tx.textContent = U.vid >= 100 ? 'Yüklendi · 46 dk' : 'Yükleniyor %' + U.vid; if (U.vid >= 100) clearT('vid'); }, 120);
+      return;
+    }
+    case 'send': {
+      clearT('rec');
+      const asAdmin = S.role === 'yonetici';
+      add(U.kid, '2026-12-03', 'Matematik', 'Kesir problemleri', M.odev ? 'Kesir Pizzası' : null, { st: asAdmin ? 'ok' : 'pending', isNew: asAdmin,
+        sum: ['Kesir problemlerini görsel modelle çözdük.', 'Payda eşitlemede belirgin ilerleme var.', 'Evde: Kesir Pizzası oyunu.'], voice: Math.floor(U.sec / 60) + ':' + String(U.sec % 60).padStart(2, '0'), vid: '46 dk' });
+      U.sent = true; U.summ = false;
+      if (M.ozet) setTimeout(() => { U.summ = true; render(); }, 1600);
+      if (asAdmin && M.bildirim) { render(); toast('Veliye bildirim gitti'); return; }
+      break;
+    }
+    case 'up-reset': Object.assign(U, { rec: 'idle', sec: 0, vid: 0, sent: false, summ: false }); if (S.role === 'ogretmen') U.who = null; break;
+    case 'atab': S.adm.tab = k; break;
+    case 'approve': { const l = L.find(x => x.id === id); l.st = 'ok'; l.isNew = true; keepScroll = true; toast(M.bildirim ? 'Onaylandı · veliye bildirim gitti' : 'Onaylandı · veliye açıldı'); return; }
+    case 'pay': KIDS[k].pays[Number(t.dataset.i)].ok = true; KIDS[k].pays[Number(t.dataset.i)].d = '3 Aralık'; keepScroll = true; toast('Ödeme kaydedildi'); return;
+  }
+  render();
+});
+render();
+/* fit the phone frame to short desktop screens */
+function fit() {
+  const ph = document.querySelector('.phone');
+  ph.style.zoom = innerWidth > 760 ? Math.min(1, (innerHeight - 40) / 812) : 1;
+}
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
