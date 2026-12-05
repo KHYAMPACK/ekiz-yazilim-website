@@ -80,7 +80,7 @@ svg { display: block; flex: none; }
 .tour .dots i.on { background: #e58a5c; }
 .tour .nv { display: flex; gap: 8px; margin-top: 4px; }
 .tour .nv button { flex: 1; padding: 11px; border-radius: 11px; font-weight: 600; font-size: 14px; }
-.tour .nv .go { background: #e58a5c; color: #141413; }
+.tour .nv .go { background: #e58a5c; color: #141413; text-align: center; text-decoration: none; }
 .tour .nv .x { background: #2a2926; color: #faf9f5; flex: none; padding: 11px 14px; }
 
 /* ---------- phone ---------- */
@@ -650,7 +650,7 @@ const TOUR = [
   { t: 'Veliye açılır', d: '"Onayla" ile rapor ve video velinin ders defterine eklenir, kalan ders 1 azalır ve veliye bildirim gider.', run: () => { const l = L.find((x) => x.tourL); if (l && l.st === 'pending') approve(l.id, true); } },
   { t: 'Veli görür', d: 'Seda Hanım telefonunda yeni raporu, kalan dersi ve sıradaki dersin "Derse katıl" butonunu görür. İkizlerin ikisi de tek hesapta.', run: () => { stopMedia(); S.role = 'veli'; Object.assign(S.veli, { logged: true, tab: 'home', child: 'defne', rep: null, notif: false }); } },
   { t: 'Asistana sorar', d: 'Plus pakette veli sorusunu asistana yazar, çocuğunun kendi raporlarından anında cevap alır. Size gelen sorular azalır.', run: () => { S.veli.tab = 'asistan'; S.veli.chat = []; ask('son'); } },
-  { t: 'Ay sonu tablosu hazır', d: 'Öğretmenlerin işlediği derslerden her öğretmenin maaş tablosu kendiliğinden oluşur. Yeni ders tabloda sarıyla görünüyor. Elle giriş ve karşılaştırma yok.', run: () => { S.role = 'yonetici'; Object.assign(S.adm, { tab: 'maas', payT: 'elif', payM: 11 }); } },
+  { t: 'Ay sonu tablosu hazır', d: 'Öğretmenlerin işlediği derslerden her öğretmenin maaş tablosu kendiliğinden oluşur. Yeni ders tabloda sarıyla görünüyor. Elle giriş ve karşılaştırma yok. Son olarak tüm sistemin şemasına bakalım.', run: () => { S.role = 'yonetici'; Object.assign(S.adm, { tab: 'maas', payT: 'elif', payM: 11 }); } },
 ];
 function renderCtrl() {
   const c = $('#ctrl');
@@ -662,7 +662,7 @@ function renderCtrl() {
     return `<div class="tour"><div class="tt"><span>Tur · ${S.tour + 1} / ${TOUR.length}</span><div class="dots">${TOUR.map((_, i) => `<i class="${i <= S.tour ? 'on' : ''}"></i>`).join('')}</div></div>
       <h3>${st.t}</h3><p>${st.d}</p>
       ${st.items ? `<div class="tmini">${st.items.map(([act, k, n, d]) => { const on = act === 'role' ? S.role === k : String(S.pkg) === k; return `<button data-act="${act}" data-k="${k}" class="${on ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`; }).join('')}</div>` : ''}
-      <div class="nv"><button class="x" data-act="tour-x">Bitir</button><button class="go" data-act="tour-next">${S.tour === TOUR.length - 1 ? 'Turu bitir' : 'İleri →'}</button></div></div>`;
+      <div class="nv"><button class="x" data-act="tour-x">Bitir</button>${S.tour === TOUR.length - 1 ? '<a class="go" href="/demo/veli-portali/sistem">Sistem şemasına geç →</a>' : '<button class="go" data-act="tour-next">İleri →</button>'}</div></div>`;
   })() : '';
   c.innerHTML = `${tour}
     <div class="intro"><div class="tag">Demo · ${BRAND}</div><h1>Veli Portalı</h1><p class="sub">Tıklayarak gezin. İsimler ve bilgiler temsilidir.</p></div>
