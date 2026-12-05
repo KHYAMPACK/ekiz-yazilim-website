@@ -124,7 +124,7 @@ body.sheet .mhint, body.sheet .mpriv { display: none; }
 .grph { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 700; }
 .colband { fill: var(--sys-soft); opacity: .55; }
 .ghd { transition: opacity .2s; }
-.mp.focus .ghd { opacity: .15; }
+.mp.focus .ghd { opacity: 0; }
 
 /* detail panel (bottom sheet) */
 .drawer { position: fixed; left: 50%; bottom: 0; width: min(1360px, calc(100% - 64px)); max-height: 46vh; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(20,20,19,.12); z-index: 50; transform: translate(-50%, 105%); transition: transform .28s ease; overflow-y: auto; }
@@ -525,11 +525,20 @@ function targetFor(id) {
   const set = chain(id), anchor = LAY.pos[id].y;
   const byX = {};
   set.forEach((k) => (byX[LAY.pos[k].x] ||= []).push(k));
-  Object.values(byX).forEach((ids) => {
+  Object.entries(byX).forEach(([x, ids]) => {
     ids.sort((a, b) => LAY.pos[a].y - LAY.pos[b].y);
     const step = LAY.pos[ids[0]].side === 'b' ? 128 : 78;
     const top = anchor - ((ids.length - 1) * step) / 2;
     ids.forEach((k, i) => (T[k].y = top + i * step));
+    // push the other nodes of this column out of the cluster's way, keeping their order
+    const cMin = top, cMax = top + (ids.length - 1) * step;
+    const others = N.filter((n) => LAY.pos[n.id].x === +x && !set.has(n.id)).map((n) => n.id).sort((a, b) => LAY.pos[a].y - LAY.pos[b].y);
+    const mid = (cMin + cMax) / 2;
+    const above = others.filter((k) => LAY.pos[k].y < mid).reverse(), below = others.filter((k) => LAY.pos[k].y >= mid);
+    let lim = cMin;
+    above.forEach((k) => { T[k].y = Math.min(LAY.pos[k].y, lim - step); lim = T[k].y; });
+    lim = cMax;
+    below.forEach((k) => { T[k].y = Math.max(LAY.pos[k].y, lim + step); lim = T[k].y; });
   });
   return T;
 }
