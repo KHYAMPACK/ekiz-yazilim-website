@@ -81,6 +81,7 @@ svg { display: block; flex: none; }
 .tour .nv { display: flex; gap: 8px; margin-top: 4px; }
 .tour .nv button { flex: 1; padding: 11px; border-radius: 11px; font-weight: 600; font-size: 14px; }
 .tour .nv .go { background: #e58a5c; color: #141413; text-align: center; text-decoration: none; }
+.tour .nv a.go { flex: 1; display: block; padding: 11px; border-radius: 11px; font-weight: 600; font-size: 14px; font-family: inherit; line-height: normal; }
 .tour .nv .x { background: #2a2926; color: #faf9f5; flex: none; padding: 11px 14px; }
 
 /* ---------- phone ---------- */
@@ -662,7 +663,7 @@ function renderCtrl() {
     return `<div class="tour"><div class="tt"><span>Tur · ${S.tour + 1} / ${TOUR.length}</span><div class="dots">${TOUR.map((_, i) => `<i class="${i <= S.tour ? 'on' : ''}"></i>`).join('')}</div></div>
       <h3>${st.t}</h3><p>${st.d}</p>
       ${st.items ? `<div class="tmini">${st.items.map(([act, k, n, d]) => { const on = act === 'role' ? S.role === k : String(S.pkg) === k; return `<button data-act="${act}" data-k="${k}" class="${on ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`; }).join('')}</div>` : ''}
-      <div class="nv"><button class="x" data-act="tour-x">Bitir</button>${S.tour === TOUR.length - 1 ? '<a class="go" href="/demo/veli-portali/sistem">Sistem şemasına geç →</a>' : '<button class="go" data-act="tour-next">İleri →</button>'}</div></div>`;
+      <div class="nv">${S.tour === TOUR.length - 1 ? '<a class="go" href="/demo/veli-portali/sistem">Sistem şemasına geç →</a>' : '<button class="go" data-act="tour-next">İleri →</button>'}</div></div>`;
   })() : '';
   c.innerHTML = `${tour}
     <div class="intro"><div class="tag">Demo · ${BRAND}</div><h1>Veli Portalı</h1><p class="sub">Tıklayarak gezin. İsimler ve bilgiler temsilidir.</p></div>
