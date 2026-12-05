@@ -60,13 +60,23 @@ svg { display: block; flex: none; }
 .sys-link .arr { font-size: 18px; color: #b6512a; }
 @media (max-width: 1023px) { .sys-link { display: none; } }
 .credit { font-size: 12px; color: #6b6860; }
+/* tour intro: highlighted controls and mini buttons */
+.spot { position: relative; border-radius: 16px; padding: 8px; margin: -8px; background: #fff7f1; box-shadow: 0 0 0 2px #e58a5c; animation: spot 1.6s ease-in-out infinite; }
+@keyframes spot { 0%, 100% { box-shadow: 0 0 0 2px #e58a5c, 0 0 0 6px rgba(229,138,92,.18); } 50% { box-shadow: 0 0 0 2px #e58a5c, 0 0 0 12px rgba(229,138,92,.06); } }
+.spot h2 { color: #b6512a !important; }
+.tmini { display: flex; flex-direction: column; gap: 6px; }
+.tmini button { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: center; text-align: left; background: #2a2926; border-radius: 11px; padding: 8px 10px; color: #faf9f5; }
+.tmini button b { font-size: 13px; font-weight: 600; background: #faf9f5; color: #141413; border-radius: 8px; padding: 6px 4px; text-align: center; }
+.tmini button.on b { background: #e58a5c; }
+.tmini button span { font-size: 12.5px; line-height: 1.35; color: #d9d5ca; }
 /* tour card */
 .tour { background: #141413; color: #faf9f5; border-radius: 18px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
 .tour .tt { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #e58a5c; font-weight: 600; }
 .tour h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .tour p { font-size: 14px; line-height: 1.5; color: #d9d5ca; }
-.tour .dots { display: flex; gap: 5px; }
-.tour .dots i { width: 22px; height: 4px; border-radius: 3px; background: #3a3935; }
+.tour .dots { display: flex; gap: 4px; }
+.ctrl.touring .intro, .ctrl.touring .pkdesc { display: none; }
+.tour .dots i { width: 13px; height: 4px; border-radius: 3px; background: #3a3935; }
 .tour .dots i.on { background: #e58a5c; }
 .tour .nv { display: flex; gap: 8px; margin-top: 4px; }
 .tour .nv button { flex: 1; padding: 11px; border-radius: 11px; font-weight: 600; font-size: 14px; }
@@ -407,7 +417,8 @@ svg { display: block; flex: none; }
   .ctrl { position: fixed; inset: auto 0 0 0; width: auto; z-index: 50; background: #faf9f5; border-radius: 24px 24px 0 0; padding: 20px 16px 28px; max-height: 88%; overflow-y: auto; transform: translateY(105%); transition: transform .28s; box-shadow: 0 -20px 50px rgba(29,27,46,.3); gap: 14px; }
   .ctrl.open { transform: none; }
   .ctrl.touring { transform: none; max-height: 46%; }
-  .ctrl.touring > :not(.tour) { display: none; }
+  .ctrl.touring > :not(.tour):not(.spot) { display: none; }
+  .ctrl.touring { max-height: 62%; }
   .ctrl .intro h1 { font-size: 22px; }
   .scrim { position: fixed; inset: 0; background: rgba(29,27,46,.4); z-index: 40; display: none; }
   .scrim.open { display: block; }
@@ -427,6 +438,17 @@ svg { display: block; flex: none; }
 @media (min-width: 761px) { .scrim, .ctrl .closer { display: none; } }
 .ctrl .closer { align-self: stretch; }
 [hidden] { display: none !important; }
+
+/* computer only */
+.gate { display: none; min-height: 100vh; padding: 40px 28px; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; font-family: "Space Grotesk", system-ui, sans-serif; background: #faf9f5; position: relative; z-index: 100; }
+.gate h1 { font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; color: #141413; }
+.gate p { color: #6b6860; max-width: 320px; line-height: 1.45; }
+.gate .mon { width: 84px; height: 84px; border-radius: 24px; background: #fbe7dc; display: grid; place-items: center; color: #b6512a; }
+.gate .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.03em; color: #141413; text-decoration: none; margin-top: 10px; }
+@media (max-width: 1023px) {
+  .gate { display: flex; }
+  .wrap, .ek-head, .ek-foot, .ek-mark, .scrim { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -437,6 +459,12 @@ svg { display: block; flex: none; }
 <svg class="ek-mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#141413" d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></svg>
 <footer class="ek-foot"><span>Bu bir tasarım örneğidir. İsimler ve bilgiler temsilidir.</span><span><b>Ekiz Yazılım</b> · +90 551 599 81 56 · ekizyazilim.com</span></footer>
 
+<div class="gate">
+  <div class="mon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+  <h1>Bu sayfayı bilgisayardan açın</h1>
+  <p>Demo; veli ve öğretmen telefonunu, yönetim panelini ve paketleri yan yana gösterir. Geniş bir ekran için hazırlandı; lütfen bu bağlantıyı bir bilgisayardan açın.</p>
+  <a class="brand" href="https://ekizyazilim.com"><svg width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#e58a5c"/><g transform="translate(50 50) scale(0.58) translate(-51.8 -50)" fill="#141413"><path d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></g></svg>Ekiz Yazılım</a>
+</div>
 <div class="wrap">
   <aside class="ctrl" id="ctrl"></aside>
   <div class="stage">
@@ -610,6 +638,12 @@ function hwRow(l) {
 
 /* ================= control panel ================= */
 const TOUR = [
+  { t: 'Önce: Görünüm', hl: 'roles', d: 'Aynı sistemi üç kişi kullanır. Soldaki bu butonlarla kimin gözünden baktığınızı seçersiniz. Şimdi deneyebilirsiniz:',
+    items: [['role', 'veli', 'Veli', 'Telefonda: rapor, video, kalan ders, "Derse katıl"'], ['role', 'ogretmen', 'Öğretmen', 'Telefonda: dersi işler, ses kaydı ve video yükler'], ['role', 'yonetici', 'Yönetici', 'Bilgisayarda sizin paneliniz: onay, öğrenciler, maaş tablosu']],
+    run: () => { stopMedia(); S.role = 'veli'; S.veli.logged = true; S.veli.tab = 'home'; S.veli.rep = null; } },
+  { t: 'Önce: Paket', hl: 'pkgs', d: 'Paketi değiştirince o pakette olmayan kısımlar kilitli görünür; hangi fiyatın neyi kapsadığını görürsünüz. Tur Plus paketle ilerliyor.',
+    items: [['setpkg', '1', 'Temel', 'Giriş, onaylı rapor ve video, kalan ders, ödeme takibi, takip listesi'], ['setpkg', '2', 'Standart', '+ ders programı, "Derse katıl", bildirimler, yazılı rapor'], ['setpkg', '3', 'Plus', '+ asistan, gelişim haritası, aylık PDF, maaş tablosu, deneme formu']],
+    run: () => { S.pkg = 3; } },
   { t: 'Öğretmen dersi işler', d: 'Defne\'nin dersi bitti. Elif Hoca "Ders yapıldı" der, sesli raporunu ve kısa video kesitini yükler. Artık size WhatsApp\'tan yazmaz; velinin numarasını da görmez.', run: () => { stopMedia(); S.role = 'ogretmen'; Object.assign(S.up, { tab: 'bugun', who: 'defne', kid: 'defne', done: true, rec: 'done', sec: 102, vid: 100, sent: false, summ: false }); } },
   { t: 'Onaya gönderir', d: 'Öğretmen "Gönder"e basar. Kayıt onay kutunuza düşer; Standart pakette sistem ses kaydını kendiliğinden yazılı rapora çevirir.', run: () => { if (!S.up.sent) doSend(); } },
   { t: 'Siz onaylarsınız', d: 'Onay kutusunda raporu okursunuz. Kaydı baştan sona dinlemeniz gerekmez. Onaylamadığınız hiçbir şey veliye gitmez.', run: () => { S.role = 'yonetici'; S.adm.tab = 'onay'; } },
@@ -627,13 +661,14 @@ function renderCtrl() {
     const st = TOUR[S.tour];
     return `<div class="tour"><div class="tt"><span>Tur · ${S.tour + 1} / ${TOUR.length}</span><div class="dots">${TOUR.map((_, i) => `<i class="${i <= S.tour ? 'on' : ''}"></i>`).join('')}</div></div>
       <h3>${st.t}</h3><p>${st.d}</p>
+      ${st.items ? `<div class="tmini">${st.items.map(([act, k, n, d]) => { const on = act === 'role' ? S.role === k : String(S.pkg) === k; return `<button data-act="${act}" data-k="${k}" class="${on ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`; }).join('')}</div>` : ''}
       <div class="nv"><button class="x" data-act="tour-x">Bitir</button><button class="go" data-act="tour-next">${S.tour === TOUR.length - 1 ? 'Turu bitir' : 'İleri →'}</button></div></div>`;
   })() : '';
   c.innerHTML = `${tour}
     <div class="intro"><div class="tag">Demo · ${BRAND}</div><h1>Veli Portalı</h1><p class="sub">Tıklayarak gezin. İsimler ve bilgiler temsilidir.</p></div>
     ${S.tour === null ? `<button class="tourbtn" data-act="tour"><span class="pi">${ic('play', 16)}</span><span><b>Turu başlat</b><span>Bir dersin yolculuğu, 2 dakikada</span></span></button>` : ''}
-    <div><h2>Görünüm</h2><div class="seg r3">${[['veli', 'Veli'], ['ogretmen', 'Öğretmen'], ['yonetici', 'Yönetici']].map(([k, n]) => `<button class="${S.role === k ? 'on' : ''}" data-act="role" data-k="${k}">${n}</button>`).join('')}</div></div>
-    <div><h2>Paket</h2><div class="seg r3">${[[1, 'Temel', '25.000 TL'], [2, 'Standart', '32.500 TL'], [3, 'Plus', '40.000 TL']].map(([k, n, p]) => `<button class="${S.pkg === k ? 'on' : ''}" data-act="setpkg" data-k="${k}">${n}<small>${p}</small></button>`).join('')}</div>
+    <div class="${S.tour !== null && TOUR[S.tour].hl === 'roles' ? 'spot' : ''}"><h2>Görünüm</h2><div class="seg r3">${[['veli', 'Veli'], ['ogretmen', 'Öğretmen'], ['yonetici', 'Yönetici']].map(([k, n]) => `<button class="${S.role === k ? 'on' : ''}" data-act="role" data-k="${k}">${n}</button>`).join('')}</div></div>
+    <div class="${S.tour !== null && TOUR[S.tour].hl === 'pkgs' ? 'spot' : ''}"><h2>Paket</h2><div class="seg r3">${[[1, 'Temel', '25.000 TL'], [2, 'Standart', '32.500 TL'], [3, 'Plus', '40.000 TL']].map(([k, n, p]) => `<button class="${S.pkg === k ? 'on' : ''}" data-act="setpkg" data-k="${k}">${n}<small>${p}</small></button>`).join('')}</div>
       <p class="pkdesc">${['', 'Giriş, onaylı rapor ve video, kalan ders, ödeme takibi, ödevler, arşiv, ders takip listesi.', 'Temel + ders programı, "Derse katıl", bildirimler, ses kaydından yazılı rapor.', 'Standart + yapay zekâ asistanı, gelişim haritası, aylık PDF, maaş tablosu, deneme dersi formu.'][S.pkg]}</p></div>
     <a class="sys-link" href="/demo/veli-portali/sistem"><span><b>Sistem nasıl çalışır?</b><span>Hangi bilgi nereden gelir, kim ne görür</span></span><span class="arr">→</span></a>
     <button class="btn full closer" data-act="sheet" style="background:#141413">Kapat</button>
@@ -975,7 +1010,7 @@ document.addEventListener('click', (e) => {
   if (t.tagName === 'A' && a) e.preventDefault();
   switch (a) {
     case 'sheet': S.sheet = !S.sheet; renderCtrl(); return;
-    case 'role': stopMedia(); S.role = k; S.sheet = false; if (k === 'veli') V.rep = null; break;
+    case 'role': stopMedia(); S.role = k; if (S.tour === null) S.sheet = false; if (k === 'veli') { V.rep = null; V.logged = true; } break;
     case 'setpkg': S.pkg = Number(k); keepScroll = true; break;
     case 'tour': S.tour = 0; S.sheet = false; TOUR[0].run(); break;
     case 'tour-next': if (S.tour >= TOUR.length - 1) { S.tour = null; break; } S.tour++; if (TOUR[S.tour].t === 'Asistana sorar' && !has('P')) S.pkg = 3; TOUR[S.tour].run(); break;
