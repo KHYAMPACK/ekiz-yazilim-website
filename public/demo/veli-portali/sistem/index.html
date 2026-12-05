@@ -123,6 +123,8 @@ body.sheet .mhint, body.sheet .mpriv { display: none; }
 .colh-s { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 12px; fill: var(--muted); }
 .grph { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 700; }
 .colband { fill: var(--sys-soft); opacity: .55; }
+.ghd { transition: opacity .2s; }
+.mp.focus .ghd { opacity: .15; }
 
 /* detail panel (bottom sheet) */
 .drawer { position: fixed; left: 50%; bottom: 0; width: min(1360px, calc(100% - 64px)); max-height: 46vh; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(20,20,19,.12); z-index: 50; transform: translate(-50%, 105%); transition: transform .28s ease; overflow-y: auto; }
@@ -512,7 +514,59 @@ function layout() {
 }
 
 const M = { k: 1, tx: 0, ty: 0, ready: false };
-let LAY;
+let LAY, CUR = {}, ANIM = 0;
+const edgeD = (A, B) => { const x1 = A.x + R + 2, x2 = B.x - R - 8, m = Math.max(70, (x2 - x1) * 0.5); return `M${x1},${A.y} C${x1 + m},${A.y} ${x2 - m},${B.y} ${x2},${B.y}`; };
+const clonePos = (P) => Object.fromEntries(Object.entries(P).map(([k, v]) => [k, { ...v }]));
+
+// where every node should be: the base layout, or the selected chain pulled together around the selection
+function targetFor(id) {
+  const T = clonePos(LAY.pos);
+  if (!id) return T;
+  const set = chain(id), anchor = LAY.pos[id].y;
+  const byX = {};
+  set.forEach((k) => (byX[LAY.pos[k].x] ||= []).push(k));
+  Object.values(byX).forEach((ids) => {
+    ids.sort((a, b) => LAY.pos[a].y - LAY.pos[b].y);
+    const step = LAY.pos[ids[0]].side === 'b' ? 128 : 78;
+    const top = anchor - ((ids.length - 1) * step) / 2;
+    ids.forEach((k, i) => (T[k].y = top + i * step));
+  });
+  return T;
+}
+
+function paint() {
+  $$('.nd').forEach((el) => { const p = CUR[el.dataset.id]; el.setAttribute('transform', `translate(${p.x},${p.y})`); });
+  $$('.edge').forEach((el) => el.setAttribute('d', edgeD(CUR[el.dataset.a], CUR[el.dataset.b])));
+}
+
+function animateTo(T, dur = 520) {
+  const from = clonePos(CUR), t0 = performance.now(), my = ++ANIM;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const step = (now) => {
+    if (my !== ANIM) return;
+    const t = Math.min(1, (now - t0) / dur), e = ease(t);
+    Object.keys(T).forEach((k) => { CUR[k].x = from[k].x + (T[k].x - from[k].x) * e; CUR[k].y = from[k].y + (T[k].y - from[k].y) * e; });
+    paint();
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// zoom so the whole selected chain fits in the part of the map the detail panel doesn't cover
+function fitTo(ids, T) {
+  const map = $('#map'), mr = map.getBoundingClientRect();
+  const W = map.clientWidth;
+  const sheetTop = document.body.classList.contains('sheet') ? innerHeight - $('#drawer').offsetHeight : innerHeight;
+  const barBot = $('.bar').getBoundingClientRect().bottom;
+  const visTop = Math.max(0, barBot - mr.top) + 12, visBot = Math.min(map.clientHeight, sheetTop - mr.top) - 12;
+  const Hv = Math.max(200, visBot - visTop);
+  const xs = ids.map((k) => T[k].x), ys = ids.map((k) => T[k].y);
+  const x0 = Math.min(...xs) - 250, x1 = Math.max(...xs) + 250, y0 = Math.min(...ys) - 60, y1 = Math.max(...ys) + 100;
+  M.k = Math.min(W / (x1 - x0), Hv / (y1 - y0), 1.15);
+  M.tx = W / 2 - ((x0 + x1) / 2) * M.k;
+  M.ty = visTop + Hv / 2 - ((y0 + y1) / 2) * M.k;
+  applyT(true);
+}
 
 function renderOv() {
   LAY = layout();
@@ -524,9 +578,7 @@ function renderOv() {
     h += `<text class="colh" x="${x}" y="${top + 74}" text-anchor="middle">${t}</text><text class="colh-s" x="${x}" y="${top + 94}" text-anchor="middle">${st}</text>`;
   });
   N.forEach((a) => a.to.forEach((b) => {
-    const A = pos[a.id], B = pos[b];
-    const x1 = A.x + R + 2, x2 = B.x - R - 8, m = Math.max(70, (x2 - x1) * 0.5);
-    h += `<path class="edge" data-a="${a.id}" data-b="${b}" d="M${x1},${A.y} C${x1 + m},${A.y} ${x2 - m},${B.y} ${x2},${B.y}" marker-end="url(#ar)"/>`;
+    h += `<path class="edge" data-a="${a.id}" data-b="${b}" d="${edgeD(pos[a.id], pos[b])}" marker-end="url(#ar)"/>`;
   }));
   heads.forEach((g) => {
     const A = ACTORS[g.a];
@@ -534,7 +586,7 @@ function renderOv() {
     const label = `${A.name}${sub ? ' · ' + sub : ''}`;
     const w = 26 + label.length * 6.6;
     const x = g.l === 0 ? g.x - R - 12 - w : g.x + R + 12;
-    h += `<g transform="translate(${x},${g.y})"><rect y="-12" width="${w}" height="24" rx="12" fill="#fff" stroke="${A.c}" stroke-width="1.4"/><text class="grph" x="${w / 2}" text-anchor="middle" y="4.5" fill="${A.c}">${label}</text></g>`;
+    h += `<g class="ghd" transform="translate(${x},${g.y})"><rect y="-12" width="${w}" height="24" rx="12" fill="#fff" stroke="${A.c}" stroke-width="1.4"/><text class="grph" x="${w / 2}" text-anchor="middle" y="4.5" fill="${A.c}">${label}</text></g>`;
   });
   N.forEach((n) => {
     const p = pos[n.id], A = ACTORS[n.a];
@@ -548,6 +600,7 @@ function renderOv() {
       <g class="ico" transform="translate(-10,-10) scale(.84)" stroke="${A.c}">${ICONS[NICON[n.id]] || ICONS.eye}</g>${q}${fo}</g>`;
   });
   $('#mapsvg').innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cfcabd"/></marker><marker id="aro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e58a5c"/></marker></defs><g id="mp" class="mp">${h}</g>`;
+  CUR = clonePos(LAY.pos);
   applyLocks();
   focus(S.sel, false);
   M.ready = true;
@@ -593,18 +646,21 @@ function chain(id) {
 }
 
 function focus(id, open = true) {
+  const prev = S.sel;
   S.sel = id;
   const g = $('#mp'); if (!g) return;
   g.classList.toggle('focus', !!id);
   const set = id ? chain(id) : new Set();
   $$('.nd', g).forEach((el) => { el.classList.toggle('hi', set.has(el.dataset.id)); el.classList.toggle('sel', el.dataset.id === id); });
   $$('.edge', g).forEach((el) => { const on = set.has(el.dataset.a) && set.has(el.dataset.b); el.classList.toggle('on', on); el.setAttribute('marker-end', on ? 'url(#aro)' : 'url(#ar)'); });
-  if (id && open) {
-    openDrawer(id);
-    const el = $(`.nd[data-id="${id}"]`, g), r = el.getBoundingClientRect(), mr = $('#map').getBoundingClientRect();
-    const visBottom = Math.min(mr.bottom, innerHeight * 0.52);
-    if (r.bottom > visBottom || r.top < mr.top || r.left < mr.left || r.right > mr.right) centerOn(id);
-  }
+  // highlighted lines and nodes above the faded ones
+  $$('.edge.on', g).forEach((el) => g.appendChild(el));
+  $$('.nd.hi', g).forEach((el) => g.appendChild(el));
+  const T = targetFor(id);
+  if (!M.ready) { CUR = T; paint(); return; }
+  if (id !== prev) animateTo(T);
+  if (id && open) { openDrawer(id); fitTo([...set], T); }
+  else if (!id && prev && M.fitted) fit();
 }
 
 /* pan & zoom */
@@ -830,7 +886,7 @@ function setTab(t) {
 document.addEventListener('click', (e) => {
   const t = e.target;
   const go = t.closest('[data-go]');
-  if (go) { setTab('ov'); $('#map').scrollIntoView({ block: 'start', behavior: 'smooth' }); focus(go.dataset.go); setTimeout(() => centerOn(go.dataset.go), 50); return; }
+  if (go) { setTab('ov'); $('#map').scrollIntoView({ block: 'start', behavior: 'smooth' }); setTimeout(() => focus(go.dataset.go), 350); return; }
   if (t.closest('[data-close]')) return closeDrawer();
   const tab = t.closest('#tabs button'); if (tab) return setTab(tab.dataset.tab);
   const pk = t.closest('#pkgSeg button');
