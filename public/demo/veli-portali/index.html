@@ -50,6 +50,14 @@ body { background: #faf9f5; }
 .ctrl .mod.on .mi { background: #fbe7dc; color: #b6512a; }
 .ctrl .btn { background: #141413; color: #faf9f5; font-weight: 600; }
 
+/* link to the system structure page (desktop only) */
+.sys-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: #141413; background: #fff; border: 1px solid #e3dfd2; border-left: 4px solid #e58a5c; border-radius: 14px; padding: 12px 14px; font-family: "Space Grotesk", system-ui, sans-serif; }
+.sys-link b { display: block; font-size: 15px; font-weight: 600; }
+.sys-link span span { font-size: 12.5px; color: #6b6860; }
+.sys-link .arr { font-size: 18px; color: #b6512a; }
+.sys-link:hover { border-color: #e58a5c; }
+@media (max-width: 1023px) { .sys-link { display: none; } }
+
 /* layout */
 .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 32px; }
 .ctrl { width: 300px; display: flex; flex-direction: column; gap: 22px; }
@@ -435,6 +443,7 @@ function renderCtrl() {
       const on = m.k === 'core' || M[m.k];
       return `<button class="mod ${on ? 'on' : ''} ${m.k === 'core' ? 'core' : ''}" data-act="mod" data-k="${m.k}"><span class="mi">${ic(m.i, 18)}</span><span><b>${m.n}</b><span class="sub">${m.s}</span></span><span class="tg"></span></button>`;
     }).join('')}</div></div>
+    <a class="sys-link" href="/demo/veli-portali/sistem"><span><b>Sistem nasıl çalışır?</b><span>Hangi bilgi nereden gelir, kim ne görür</span></span><span class="arr">→</span></a>
     <button class="btn full closer" data-act="sheet">Uygula</button>
     <div class="credit">Hazırlayan: <b>Ekiz Yazılım</b></div>`;
 }

@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veli Portalı · Sistem yapısı</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper: #faf9f5; --card: #ffffff; --ink: #141413; --muted: #6b6860; --line: #e3dfd2; --cream: #f3f0e8;
+  --orange: #e58a5c; --deep: #b6512a; --peach: #fbe7dc;
+  --siz: #5b57e0; --siz-soft: #ecebfd;
+  --ogr: #2a9d7c; --ogr-soft: #e2f6ef;
+  --veli: #e0604f; --veli-soft: #fde9e6;
+  --sys: #141413; --sys-soft: #f3f0e8;
+  --yeni: #d99a1e; --yeni-soft: #fdf3dc;
+  --q: #f5b93c; --q-soft: #fff6dd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 15px; line-height: 1.45; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+svg { display: block; flex: none; }
+
+/* ---------- phone gate ---------- */
+.gate { display: none; min-height: 100vh; padding: 40px 28px; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
+.gate h1 { font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.gate p { color: var(--muted); max-width: 320px; }
+.gate .mon { width: 84px; height: 84px; border-radius: 24px; background: var(--peach); display: grid; place-items: center; color: var(--deep); }
+.gate a { display: inline-block; margin-top: 6px; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 99px; text-decoration: none; font-weight: 600; }
+@media (max-width: 1023px) { .gate { display: flex; } .app { display: none; } }
+
+/* ---------- frame ---------- */
+.app { max-width: 1440px; margin: 0 auto; padding: 24px 40px 60px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; letter-spacing: -.03em; color: inherit; text-decoration: none; }
+.top-r { display: flex; align-items: center; gap: 10px; }
+.pill-link { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: #fff; padding: 9px 15px; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px; }
+.pill-link:hover { border-color: var(--orange); }
+
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin: 34px 0 22px; }
+.eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--deep); font-weight: 600; }
+h1.title { font-size: 40px; font-weight: 600; letter-spacing: -.04em; line-height: 1.05; margin-top: 8px; }
+.lead { font-size: 16px; color: #3b3a36; max-width: 640px; margin-top: 12px; }
+
+/* package switch */
+.pkg { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pkg small { font-size: 12px; color: var(--muted); }
+.seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 5px; gap: 4px; }
+.seg button { padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.seg button span { font-size: 11px; font-weight: 500; }
+.seg button.on { background: var(--ink); color: var(--paper); }
+
+/* toolbar: tabs + legend */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 26px; position: sticky; top: 0; background: var(--paper); z-index: 20; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { padding: 10px 16px; border-radius: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 9px; }
+.tabs button i { font-style: normal; width: 22px; height: 22px; border-radius: 7px; background: var(--cream); display: grid; place-items: center; font-size: 12px; color: var(--deep); }
+.tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.tabs button.on i { background: var(--orange); color: var(--ink); }
+.legend { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.qbtn { display: inline-flex; align-items: center; gap: 8px; background: var(--q-soft); border: 1px solid #f1d98f; color: #7a5a06; padding: 8px 13px; border-radius: 99px; font-weight: 600; font-size: 13px; }
+.qbtn b { background: var(--q); color: var(--ink); border-radius: 99px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; }
+
+/* tags */
+.tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); background: #fff; white-space: nowrap; }
+.tag.T { color: #3b3a36; }
+.tag.S { color: var(--siz); border-color: #d6d4fa; background: var(--siz-soft); }
+.tag.P { color: var(--deep); border-color: #f2c9b2; background: var(--peach); }
+.qmark { width: 20px; height: 20px; border-radius: 50%; background: var(--q); color: var(--ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex: none; }
+
+/* ---------- overview ---------- */
+.hint { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: -8px 0 18px; }
+.ov { position: relative; display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0 110px; }
+.ov svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+.col-h { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.col-h h2 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.col-h span { font-size: 12.5px; color: var(--muted); }
+.grp { display: flex; flex-direction: column; gap: 8px; }
+.grp-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.grp-h small { font-weight: 500; color: var(--muted); }
+.av { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; }
+.node { position: relative; text-align: left; width: 100%; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--ink)); border-radius: 12px; padding: 10px 12px 10px 13px; display: flex; flex-direction: column; gap: 3px; transition: opacity .2s, box-shadow .2s, transform .2s; }
+.node:hover { box-shadow: 0 4px 16px rgba(20,20,19,.08); }
+.node .nh { display: flex; align-items: center; gap: 8px; }
+.node b { font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; flex: 1; line-height: 1.25; }
+.node p { font-size: 12.8px; color: var(--muted); line-height: 1.38; }
+.node.proc { background: var(--sys-soft); }
+.node.sel { box-shadow: 0 0 0 2px var(--orange), 0 8px 24px rgba(229,138,92,.25); transform: translateY(-1px); }
+.ov.focus .node:not(.hi) { opacity: .28; }
+.node.locked { border-style: dashed; border-left-style: solid; opacity: .45; }
+.node.locked .lockl { display: inline-flex; }
+.lockl { display: none; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--deep); }
+.ov.focus .node.locked.hi { opacity: .6; }
+.privacy { background: #fff; border: 1px dashed #c9c5b9; border-radius: 12px; padding: 11px 13px; font-size: 13px; color: #3b3a36; display: flex; gap: 10px; }
+.privacy svg { color: var(--deep); margin-top: 1px; }
+
+path.w { fill: none; stroke: #c9c5b9; stroke-width: 1.6; }
+path.w.on { stroke: var(--orange); stroke-width: 2.4; }
+path.w.lockw { stroke-dasharray: 5 5; }
+
+/* detail panel (bottom sheet) */
+.drawer { position: fixed; left: 50%; bottom: 0; width: min(1360px, calc(100% - 64px)); max-height: 46vh; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(20,20,19,.12); z-index: 50; transform: translate(-50%, 105%); transition: transform .28s ease; overflow-y: auto; }
+.drawer.open { transform: translate(-50%, 0); }
+.dr-in { display: grid; grid-template-columns: 300px 1fr 1fr; gap: 28px; padding: 22px 26px 26px; }
+.dr-h { display: flex; flex-direction: column; gap: 10px; border-right: 1px solid var(--line); padding-right: 24px; }
+.dr-h .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dr-h h3 { font-size: 23px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.dr-h .who { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.x { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--cream); }
+.dr-b { display: flex; flex-direction: column; gap: 16px; }
+.dr-q { display: flex; flex-direction: column; gap: 10px; }
+.dr-sec h4 { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+.dr-sec p { font-size: 14.5px; color: #2b2a27; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); display: inline-flex; align-items: center; gap: 6px; }
+.chip .dot { width: 8px; height: 8px; }
+button.chip:hover { border-color: var(--orange); }
+body.sheet #v-ov { padding-bottom: 46vh; }
+.qcard { background: var(--q-soft); border: 1px solid #f1d98f; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qh { display: flex; gap: 10px; font-weight: 600; font-size: 14px; color: #5c4405; }
+textarea.ans { width: 100%; min-height: 56px; resize: vertical; border: 1px solid #ecd48b; background: #fff; border-radius: 9px; padding: 8px 10px; font-size: 13.5px; }
+textarea.ans:focus { outline: 2px solid var(--q); border-color: transparent; }
+.lockbox { background: var(--peach); border-radius: 12px; padding: 11px 14px; font-size: 13.5px; color: var(--deep); font-weight: 500; }
+
+/* ---------- lesson walk ---------- */
+.walk { display: grid; grid-template-columns: 300px 1fr 400px; gap: 26px; align-items: start; }
+.steps { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 90px; }
+.st { display: grid; grid-template-columns: 30px 1fr; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 12px; align-items: start; }
+.st i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--muted); }
+.st b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.st span { font-size: 12.5px; color: var(--muted); }
+.st.done i { background: var(--cream); color: var(--ink); }
+.st.on { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.st.on i { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.scene { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 30px; min-height: 520px; display: flex; flex-direction: column; gap: 18px; }
+.sc-time { display: flex; align-items: center; justify-content: space-between; }
+.sc-time span { font-size: 13px; font-weight: 600; color: var(--deep); letter-spacing: .1em; text-transform: uppercase; }
+.sc-who { display: flex; align-items: center; gap: 12px; }
+.sc-who .avbig { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 20px; }
+.sc-who b { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; display: block; }
+.sc-who small { font-size: 13px; color: var(--muted); }
+.sc-text { font-size: 17px; line-height: 1.55; color: #2b2a27; }
+.sc-list { display: flex; flex-direction: column; gap: 8px; }
+.sc-list div { display: flex; gap: 10px; font-size: 14.5px; align-items: flex-start; }
+.sc-list div::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-top: 7px; flex: none; }
+.sc-q { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.sc-q button.qcard { text-align: left; }
+.sc-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.nbtn { padding: 11px 18px; border-radius: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.nbtn.pri { background: var(--ink); color: var(--paper); }
+.nbtn.gh { background: var(--cream); }
+.nbtn:disabled { opacity: .35; cursor: default; }
+.kbd { font-size: 12px; color: var(--muted); }
+.locked-step { background: var(--peach); color: var(--deep); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 500; }
+
+/* state widgets */
+.state { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 90px; }
+.state h3 { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.wd { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; transition: box-shadow .3s, border-color .3s; }
+.wd.ping { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(229,138,92,.22); }
+.wd-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.wd-h b { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.wd-h small { font-size: 12px; color: var(--muted); }
+.notif { display: flex; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 13px; margin-top: 6px; animation: drop .35s ease; }
+.notif .ap { width: 28px; height: 28px; border-radius: 8px; background: var(--orange); display: grid; place-items: center; flex: none; font-weight: 700; font-size: 12px; }
+.notif b { display: block; font-size: 12px; }
+.notif .act { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--deep); }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.empty { font-size: 13px; color: var(--muted); }
+.meter { display: flex; align-items: baseline; gap: 6px; }
+.meter b { font-size: 30px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.meter span { color: var(--muted); font-size: 14px; }
+.track { height: 8px; background: var(--cream); border-radius: 9px; overflow: hidden; margin-top: 8px; }
+.track i { display: block; height: 100%; background: var(--ogr); border-radius: 9px; transition: width .5s; }
+.inbox-item { display: flex; gap: 10px; align-items: center; font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; }
+.inbox-item .st2 { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.mt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mt th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.mt td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.mt td:last-child, .mt th:last-child { text-align: right; }
+.mt tr.tot td { font-weight: 700; border-bottom: 0; }
+.mt tr.new td { background: var(--peach); }
+.ghost-t { opacity: .35; filter: blur(.4px); }
+
+/* ---------- swimlanes ---------- */
+.lanes { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.lg-grid { display: grid; grid-template-columns: 150px repeat(6, 1fr); }
+.lg-grid > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px; min-height: 104px; }
+.lg-grid > div:nth-child(7n) { border-right: 0; }
+.lh { background: var(--paper); min-height: auto !important; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; }
+.lh small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; margin-top: 2px; }
+.lr { display: flex; flex-direction: column; gap: 8px; justify-content: center; font-weight: 700; }
+.lr .av { width: 34px; height: 34px; border-radius: 11px; font-size: 14px; }
+.lr small { font-weight: 500; color: var(--muted); font-size: 12px; }
+.lc { display: flex; flex-direction: column; gap: 6px; }
+.act-c { text-align: left; font-size: 12.8px; line-height: 1.35; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 9px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
+.act-c .r { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.act-c.locked { opacity: .4; border-style: dashed; border-left-style: solid; }
+.act-c:hover { border-color: var(--orange); }
+.lane-note { font-size: 13px; color: var(--muted); padding: 14px 4px 0; }
+
+/* questions panel */
+.qpanel { position: fixed; inset: 0; background: rgba(20,20,19,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 60px 20px; overflow-y: auto; }
+.qpanel.open { display: flex; }
+.qbox { background: #fff; border-radius: 22px; width: 760px; max-width: 100%; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
+.qbox h3 { font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+.qbox > p { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.qitem { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.qitem .qmark { width: 28px; height: 28px; font-size: 13px; }
+.qitem b { font-size: 15px; font-weight: 600; display: block; }
+.qitem .where { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+.qitem.ok .qmark { background: var(--ogr); color: #fff; }
+
+.foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.foot b { color: var(--ink); font-weight: 600; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="gate">
+  <div class="mon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+  <h1>Bu sayfayı bilgisayardan açın</h1>
+  <p>Sistem şeması geniş bir ekran için hazırlandı. Telefonda düzgün görünmez; lütfen bu bağlantıyı bir bilgisayardan açın.</p>
+  <a href="/demo/veli-portali">Demoya dön</a>
+</div>
+
+<div class="app">
+  <div class="top">
+    <a class="brand" href="https://ekizyazilim.com" target="_blank" rel="noopener"><svg width="38" height="38" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#e58a5c"/><g transform="translate(50 50) scale(0.58) translate(-51.8 -50)" fill="#141413"><path d="M29.9 12H73.7L84.6 30.8H40.8L51.7 50L40.8 69.1H84.6L73.7 87.9H29.9L19 69.1L29.9 50L19 30.8L29.9 12Z"/></g></svg>Ekiz Yazılım</a>
+    <div class="top-r">
+      <a class="pill-link" href="/demo/veli-portali"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Tıklanabilir demoya dön</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Sihirli Matematik Kursu · Veli takip sistemi</p>
+      <h1 class="title">Sistem nasıl çalışır?</h1>
+      <p class="lead">Sisteme hangi bilgilerin girdiği, sistemin onlarla ne yaptığı ve kimin neyi gördüğü bu sayfada. Yanlış ya da eksik gördüğünüz her şeyi görüşmede birlikte düzeltelim. Sarı <b>?</b> işaretli noktaları sizinle netleştirmemiz gerekiyor.</p>
+    </div>
+    <div class="pkg">
+      <div class="seg" id="pkgSeg">
+        <button data-pkg="1">Temel<span>25.000 TL</span></button>
+        <button data-pkg="2">Standart<span>32.500 TL</span></button>
+        <button data-pkg="3">Plus<span>40.000 TL</span></button>
+      </div>
+      <small>Paket seçin: pakette olmayan kısımlar soluk görünür.</small>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button data-tab="ov"><i>1</i>Genel bakış</button>
+      <button data-tab="walk"><i>2</i>Bir dersin yolculuğu</button>
+      <button data-tab="lanes"><i>3</i>Kim, ne zaman, ne yapar?</button>
+    </div>
+    <div class="legend">
+      <span class="lg"><span class="dot" style="background:var(--siz)"></span>Siz</span>
+      <span class="lg"><span class="dot" style="background:var(--ogr)"></span>Öğretmen</span>
+      <span class="lg"><span class="dot" style="background:var(--veli)"></span>Veli</span>
+      <span class="lg"><span class="dot" style="background:var(--sys)"></span>Sistem</span>
+      <button class="qbtn" id="qOpen"><span class="qmark" style="width:18px;height:18px;font-size:11px">?</span>Netleştirelim <b id="qCount">0</b></button>
+    </div>
+  </div>
+
+  <section id="v-ov">
+    <p class="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9l10 4-4 2-2 4z"/><path d="M4 4l3 3M4 12h3M12 4v3"/></svg>Bir kutuya tıklayın: bilginin nereden geldiğini ve nereye gittiğini görün.</p>
+    <div class="ov" id="ov"><svg class="wires" id="wires"></svg></div>
+  </section>
+
+  <section id="v-walk" hidden>
+    <div class="walk">
+      <div class="steps" id="steps"></div>
+      <div class="scene" id="scene"></div>
+      <div class="state" id="state"></div>
+    </div>
+  </section>
+
+  <section id="v-lanes" hidden>
+    <div class="lanes"><div class="lg-grid" id="lgrid"></div></div>
+    <p class="lane-note">Bir kutuya tıklayarak genel bakıştaki karşılığını açabilirsiniz.</p>
+  </section>
+
+  <div class="foot"><span>Bu bir tasarım taslağıdır; görüşmede sizin işleyişinize göre şekillenecek.</span><span><b>Ekiz Yazılım</b> · +90 551 599 81 56 · ekizyazilim.com</span></div>
+</div>
+
+<aside class="drawer" id="drawer"></aside>
+<div class="qpanel" id="qpanel"><div class="qbox" id="qbox"></div></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const PKG = { T: 1, S: 2, P: 3 };
+const PKG_NAME = { T: 'Temel', S: 'Standart', P: 'Plus' };
+const ACTORS = {
+  siz: { name: 'Siz', sub: 'Yönetici', c: 'var(--siz)', l: 'S' },
+  ogr: { name: 'Öğretmen', sub: '', c: 'var(--ogr)', l: 'Ö' },
+  veli: { name: 'Veli', sub: '', c: 'var(--veli)', l: 'V' },
+  sys: { name: 'Sistem', sub: 'Otomatik', c: 'var(--sys)', l: '⚙' },
+  yeni: { name: 'Yeni veli', sub: 'Instagram', c: 'var(--yeni)', l: 'Y' },
+};
+
+/* ---------- open questions ---------- */
+const QS = {
+  q1: { t: 'Ders ücreti öğretmene göre mi, öğrenciye göre mi belirleniyor? Her zaman 500 TL mi?', w: 'Öğretmen ders ücreti · Aylık maaş hesabı' },
+  q2: { t: 'İptal edilen ya da ertelenen ders paketten düşer mi? Öğretmene ödenir mi?', w: 'Kalan ders sayacı · Aylık maaş hesabı' },
+  q3: { t: 'Grup dersi ya da "program" var mı? Maaş tablonuzda "Program veya Öğrenci Adı" yazıyor.', w: 'Ders takip listesi · Aylık maaş hesabı' },
+  q4: { t: 'Ders, öğretmen "ders yapıldı" dediği anda mı sayılsın, yoksa siz onayladığınızda mı?', w: 'Ders yapıldı · Onay kutusu' },
+  q5: { t: 'Öğretmen her dersten sonra video yükleyecek mi, yoksa yalnızca bazı derslerde mi?', w: 'Video kesitleri' },
+  q6: { t: 'Anne ve baba aynı hesabı mı kullansın, yoksa ikisine ayrı giriş mi açılsın?', w: 'Öğrenci ve veli kaydı' },
+  q7: { t: 'Ders programı değiştiğinde veliye otomatik bildirim gitsin mi, yoksa WhatsApp\'tan mı devam edelim?', w: 'Bildirimler' },
+};
+const ANS_KEY = 'vp-sistem-cevaplar';
+const answers = JSON.parse(localStorage.getItem(ANS_KEY) || '{}');
+const saveAns = () => localStorage.setItem(ANS_KEY, JSON.stringify(answers));
+
+/* ---------- nodes: what comes in, what happens, who sees what ---------- */
+const N = [
+  // inputs
+  { id: 'in-kayit', col: 'in', a: 'siz', pkg: 'T', t: 'Öğrenci ve veli kaydı', s: 'Ad, sınıf, veli, öğretmen. Kardeşler tek veliye bağlanır.', to: ['p-arsiv', 'out-siz-ogr'], q: ['q6'],
+    d: 'Her öğrenciyi bir kez kaydedersiniz: adı, sınıfı, öğretmeni ve velisi. İkizler ve kardeşler aynı veli hesabına bağlanır; veli tek girişle iki çocuğu da görür.' },
+  { id: 'in-paket', col: 'in', a: 'siz', pkg: 'T', t: 'Ders paketi', s: 'Kaç derslik paket (8, 24, 32…).', to: ['p-sayac'],
+    d: 'Öğrencinin aldığı paketi girersiniz. Sistem her yapılan dersten sonra bu sayıdan düşer.' },
+  { id: 'in-odeme', col: 'in', a: 'siz', pkg: 'T', t: 'Ödeme durumu', s: 'Nakit ya da taksit; siz "ödendi" işaretlersiniz.', to: ['out-veli-odeme', 'out-siz-ogr'],
+    d: 'Ödemeler yine sizin bildiğiniz gibi nakit ya da taksitle alınır. Siz sistemde "ödendi" diye işaretlersiniz; veli de durumunu görür. Kartla ödeme yoktur.' },
+  { id: 'in-program', col: 'in', a: 'siz', pkg: 'S', t: 'Haftalık program ve Zoom/Meet linki', s: 'Bir kez girilir; değişince güncellenir.', to: ['p-bildirim', 'out-veli-program', 'out-ogr-program'],
+    d: 'Sabit haftalık programı ve her öğrencinin Zoom ya da Meet bağlantısını bir kez girersiniz. Program değişirse yalnızca o dersi güncellersiniz.' },
+  { id: 'in-ucret', col: 'in', a: 'siz', pkg: 'P', t: 'Öğretmen ders ücreti', s: 'Örneğin ders başı 500 TL.', to: ['p-maas'], q: ['q1'],
+    d: 'Her öğretmenin ders başı ücretini girersiniz. Ay sonu maaş tablosu bu ücretle hesaplanır.' },
+  { id: 'in-oyun', col: 'in', a: 'siz', pkg: 'T', t: 'Ödev oyunları', s: 'Gemini ile hazırladığınız oyunların linkleri.', to: ['out-veli-odev'],
+    d: 'Gemini ile hazırladığınız oyunların bağlantısını öğrenciye ödev olarak eklersiniz.' },
+
+  { id: 'in-yapildi', col: 'in', a: 'ogr', pkg: 'T', t: '"Ders yapıldı"', s: 'Her dersten sonra tek dokunuş.', to: ['p-onay', 'p-sayac', 'p-takip', 'p-maas'], q: ['q4'],
+    d: 'Öğretmen dersten sonra o öğrenci için "ders yapıldı" der. Bugün size WhatsApp\'tan yazdığı bilginin yerini alır; kalan ders, takip listesi ve maaş tablosu bu kayıttan hesaplanır.' },
+  { id: 'in-ses', col: 'in', a: 'ogr', pkg: 'T', t: 'Ses kaydı (ders raporu)', s: 'Bugün size gönderdiği sesli rapor.', to: ['p-yazi', 'p-onay'],
+    d: 'Öğretmen dersle ilgili sesli raporunu sisteme yükler. Size ayrıca göndermez.' },
+  { id: 'in-video', col: 'in', a: 'ogr', pkg: 'T', t: 'Video kesitleri', s: 'Dersten 30 sn – 5 dk kısa kesitler.', to: ['p-onay'], q: ['q5'],
+    d: 'Öğretmenin dersin içinden çektiği kısa video kesitleri. Yükleme telefondan da yapılabilir.' },
+
+  { id: 'in-soru', col: 'in', a: 'veli', pkg: 'P', t: 'Asistana soru', s: '"Kızım bu ay kesirlerde nasıl?"', to: ['p-asistan'],
+    d: 'Veli, uygulamadaki asistana çocuğuyla ilgili soru sorar.' },
+  { id: 'in-deneme', col: 'in', a: 'yeni', pkg: 'P', t: 'Deneme dersi formu', s: 'Instagram profilinizdeki bağlantıdan.', to: ['p-deneme'],
+    d: 'Instagram profilinize koyacağınız bağlantıdan yeni veliler adını, çocuğun sınıfını ve uygun saatini yazıp deneme dersi ister.' },
+
+  // processing
+  { id: 'p-yazi', col: 'proc', a: 'sys', pkg: 'S', t: 'Ses kaydı → yazılı rapor', s: 'Kayıt yazıya dökülür, kısa rapora çevrilir.', to: ['p-onay', 'p-konu'],
+    d: 'Sistem öğretmenin ses kaydını otomatik olarak yazıya döker ve birkaç cümlelik bir ders raporu hazırlar. Siz her kaydı baştan sona dinlemek yerine raporu okursunuz; ses kaydı da yine dinlenebilir.' },
+  { id: 'p-onay', col: 'proc', a: 'sys', pkg: 'T', t: 'Onay kutusu', s: 'Siz onaylamadan hiçbir şey veliye gitmez.', to: ['out-siz-onay', 'p-arsiv', 'p-bildirim', 'out-veli-rapor'], q: ['q4'],
+    d: 'Öğretmenin yüklediği rapor ve videolar önce burada bekler. Siz okuyup gerekirse düzeltir, "Onayla" dersiniz; ancak o zaman veliye açılır.' },
+  { id: 'p-sayac', col: 'proc', a: 'sys', pkg: 'T', t: 'Kalan ders sayacı', s: 'Her derste paketten 1 düşer.', to: ['out-veli-kalan', 'out-siz-ogr'], q: ['q2'],
+    d: 'Paket 24 ders ise ve 8 ders yapıldıysa, veli ve siz "16 ders kaldı" görürsünüz. Elle hesap gerekmez.' },
+  { id: 'p-arsiv', col: 'proc', a: 'sys', pkg: 'T', t: 'Ders defteri ve arşiv', s: 'Her ders tarihiyle saklanır; eski öğrenciler silinmez.', to: ['out-veli-rapor', 'p-asistan'],
+    d: 'Onaylanan her rapor ve video tarihiyle saklanır. Ayrılan öğrenciler silinmez, arşive alınır; sonradan bir veli dönüş yaparsa kayıtlar elinizde olur.' },
+  { id: 'p-bildirim', col: 'proc', a: 'sys', pkg: 'S', t: 'Bildirimler', s: 'Ders sabahı hatırlatma ve yeni rapor bildirimi.', to: ['out-veli-bildirim'], q: ['q7'],
+    d: 'Programa bakarak ders sabahı veliye "Bugün 18.00\'de Sihirli Matematik dersiniz var" bildirimi gönderir. Rapor onaylanınca "Yeni ders raporu geldi" bildirimi gider. Telefon bildirimleri ücretsizdir.' },
+  { id: 'p-takip', col: 'proc', a: 'sys', pkg: 'T', t: 'Ders takip listesi', s: 'Öğrenci öğrenci +1, +2… kendiliğinden.', to: ['out-siz-takip'], q: ['q3'],
+    d: 'Bugün elle tuttuğunuz "Özel Ders Takip Listesi" her "ders yapıldı" kaydıyla kendiliğinden dolar: öğretmen ve öğrenci bazında tarih, sıra numarası ve paket bitince "Tamamlandı".' },
+  { id: 'p-maas', col: 'proc', a: 'sys', pkg: 'P', t: 'Aylık maaş hesabı', s: 'Ders sayısı × ders ücreti, öğretmen bazında.', to: ['out-siz-maas', 'out-ogr-ozet'], q: ['q1', 'q2', 'q3'],
+    d: 'Ay sonunda her öğretmen için öğrenci öğrenci ders tarihleri, ders sayısı, ders ücreti ve toplam tutar hesaplanır. Elle giriş ve öğretmenin notlarıyla karşılaştırma gerekmez; öğretmen de aynı tabloyu görür.' },
+  { id: 'p-konu', col: 'proc', a: 'sys', pkg: 'P', t: 'Konu analizi', s: 'Raporlardan işlenen konular ve gelişim.', to: ['out-veli-harita', 'p-aylik', 'p-asistan'],
+    d: 'Yazılı raporlardan hangi konuların işlendiği, çocuğun nerede güçlü, nerede desteğe ihtiyacı olduğu çıkarılır.' },
+  { id: 'p-aylik', col: 'proc', a: 'sys', pkg: 'P', t: 'Aylık gelişim raporu', s: 'Ay sonunda tek sayfalık özet.', to: ['out-veli-pdf'],
+    d: 'Her ay sonunda o ayın raporlarından ve konu analizinden tek sayfalık bir gelişim özeti hazırlanır.' },
+  { id: 'p-asistan', col: 'proc', a: 'sys', pkg: 'P', t: 'Yapay zekâ asistanı', s: 'Yalnızca o velinin çocuğunun bilgileriyle cevaplar.', to: ['out-veli-asistan'],
+    d: 'Velinin sorusunu çocuğunun kendi raporlarına, kalan dersine ve programına bakarak cevaplar. Başka bir öğrencinin bilgisini asla göremez.' },
+  { id: 'p-deneme', col: 'proc', a: 'sys', pkg: 'P', t: 'Deneme dersi kutusu', s: 'Talepler toplanır, tek tıkla öğrenciye dönüşür.', to: ['out-siz-deneme'],
+    d: 'Formdan gelen talepler bir listede toplanır. Deneme dersinden sonra "Öğrenciye dönüştür" ile kayıt açılır.' },
+
+  // outputs
+  { id: 'out-veli-rapor', col: 'out', a: 'veli', pkg: 'T', t: 'Ders raporu ve video', s: 'Tarihe göre ders defteri.', d: 'Veli onayladığınız raporu, ses kaydını ve videoyu tarihiyle görür. Örneğin "13 Ekim dersi".' },
+  { id: 'out-veli-kalan', col: 'out', a: 'veli', pkg: 'T', t: 'Kalan ders', s: '"24 derslik paketten 16 ders kaldı"', d: 'Veli paketinden kaç ders kaldığını her zaman görür.' },
+  { id: 'out-veli-odeme', col: 'out', a: 'veli', pkg: 'T', t: 'Ödeme durumu', s: 'Ödendi / bekliyor.', d: 'Veli ödemesinin durumunu görür.' },
+  { id: 'out-veli-program', col: 'out', a: 'veli', pkg: 'S', t: 'Ders programı ve "Derse katıl"', s: 'Tek tıkla Zoom/Meet.', d: 'Veli haftalık programı görür; ders saatinde "Derse katıl" ile Zoom ya da Meet\'e girer.' },
+  { id: 'out-veli-odev', col: 'out', a: 'veli', pkg: 'T', t: 'Ödevler', s: 'Oyun linkleri, "Oyna" butonu.', d: 'Çocuk ödev oyunlarını buradan açar.' },
+  { id: 'out-veli-bildirim', col: 'out', a: 'veli', pkg: 'S', t: 'Telefon bildirimleri', s: 'Ders sabahı ve yeni rapor.', d: 'Bildirimler telefona gelir. iPhone\'da veli sistemi ana ekrana ekleyince çalışır.' },
+  { id: 'out-veli-harita', col: 'out', a: 'veli', pkg: 'P', t: 'Konu gelişim haritası', s: 'Güçlü / gelişiyor / desteğe ihtiyacı var.', d: 'Veli çocuğunun konulardaki durumunu görsel olarak görür.' },
+  { id: 'out-veli-pdf', col: 'out', a: 'veli', pkg: 'P', t: 'Aylık gelişim PDF\'i', s: 'Her ay sonunda.', d: 'Veli her ay tek sayfalık gelişim raporunu alır ve indirebilir.' },
+  { id: 'out-veli-asistan', col: 'out', a: 'veli', pkg: 'P', t: 'Asistan cevapları', s: '7/24, anında.', d: 'Veli sorusuna anında cevap alır; size gelen sorular azalır.' },
+
+  { id: 'out-siz-onay', col: 'out', a: 'siz', pkg: 'T', t: 'Onay kutusu', s: 'Bekleyen raporlar tek ekranda.', d: 'Tüm öğretmenlerden gelenleri tek ekranda görür, onaylarsınız.' },
+  { id: 'out-siz-ogr', col: 'out', a: 'siz', pkg: 'T', t: 'Öğrenciler, paketler, ödemeler', s: 'Kim kaç ders kaldı, kim ödedi.', d: 'Tüm öğrencilerin paketini, kalan dersini ve ödeme durumunu tek listede görürsünüz. Arşivdekiler ayrı sekmede.' },
+  { id: 'out-siz-takip', col: 'out', a: 'siz', pkg: 'T', t: 'Ders takip listesi', s: 'Bugünkü Word dosyanızın yerine.', d: '"Özel Ders Takip Listesi" artık kendiliğinden oluşur.' },
+  { id: 'out-siz-maas', col: 'out', a: 'siz', pkg: 'P', t: 'Aylık maaş tablosu', s: 'Öğretmen öğretmen; indirilebilir.', d: '"maaş.docx" dosyanızdaki tablo ay sonunda hazır olur: öğrenci, tarihler, ders ücreti, toplam. PDF ya da Excel olarak indirebilirsiniz.' },
+  { id: 'out-siz-deneme', col: 'out', a: 'siz', pkg: 'P', t: 'Deneme dersi talepleri', s: 'Instagram\'dan gelen yeni veliler.', d: 'Yeni talepleri görür, deneme dersini ayarlar, öğrenciye dönüştürürsünüz.' },
+
+  { id: 'out-ogr-program', col: 'out', a: 'ogr', pkg: 'S', t: 'Kendi programı ve "Derse katıl"', s: 'Velinin numarasını görmez.', d: 'Öğretmen yalnızca kendi derslerini görür. Velilerin telefon numarası ve iletişim bilgisi öğretmene gösterilmez.' },
+  { id: 'out-ogr-ozet', col: 'out', a: 'ogr', pkg: 'P', t: 'Kendi ay özeti', s: 'Sizinle aynı tablo.', d: 'Öğretmen kendi ders sayısını ve tutarını görür; ay sonunda "benim notlarım" karşılaştırması gerekmez.' },
+];
+const byId = Object.fromEntries(N.map((n) => [n.id, n]));
+N.forEach((n) => (n.to ||= []));
+N.forEach((n) => n.to.forEach((t) => (byId[t].from ||= []).push(n.id)));
+
+const COLS = [
+  { k: 'in', h: 'Giren bilgiler', s: 'Kim ne girer', groups: ['siz', 'ogr', 'veli', 'yeni'], gsub: { siz: 'bir kez ya da değişince', ogr: 'her dersten sonra', veli: 'istediğinde', yeni: 'Instagram\'dan' } },
+  { k: 'proc', h: 'Sistemde olanlar', s: 'Otomatik', groups: ['sys'] },
+  { k: 'out', h: 'Kim ne görür', s: 'Çıkanlar', groups: ['veli', 'siz', 'ogr'] },
+];
+
+/* ---------- state ---------- */
+const S = { pkg: 3, tab: 'ov', sel: null, step: 0 };
+const locked = (pkg) => PKG[pkg] > S.pkg;
+
+const qmarks = (q) => (q || []).map(() => '<span class="qmark" title="Netleştirelim">?</span>').slice(0, 1).join('');
+const tag = (p) => `<span class="tag ${p}">${PKG_NAME[p]}</span>`;
+const lockl = (p) => `<span class="lockl">🔒 ${PKG_NAME[p]} pakette</span>`;
+
+function renderOv() {
+  const ov = $('#ov');
+  $$('.col', ov).forEach((c) => c.remove());
+  COLS.forEach((c) => {
+    const col = document.createElement('div');
+    col.className = 'col';
+    let html = `<div class="col-h"><h2>${c.h}</h2><span>${c.s}</span></div>`;
+    c.groups.forEach((g) => {
+      const items = N.filter((n) => n.col === c.k && n.a === g);
+      if (!items.length) return;
+      const A = ACTORS[g];
+      html += `<div class="grp">${c.k !== 'proc' ? `<div class="grp-h"><span class="av" style="background:${A.c}">${A.l}</span>${A.name}${c.gsub?.[g] ? ` <small>· ${c.gsub[g]}</small>` : ''}</div>` : ''}
+        ${items.map((n) => `<button class="node${n.col === 'proc' ? ' proc' : ''}" data-id="${n.id}" style="--c:${ACTORS[n.a].c}">
+          <span class="nh"><b>${esc(n.t)}</b>${qmarks(n.q)}${tag(n.pkg)}</span>
+          <p>${esc(n.s)}</p>${lockl(n.pkg)}</button>`).join('')}</div>`;
+    });
+    if (c.k === 'out') html += `<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Kimse görmez:</b> öğretmen velinin, veli öğretmenin telefon numarasını görmez. Her veli yalnızca kendi çocuğunu görür.</span></div>`;
+    col.innerHTML = html;
+    ov.appendChild(col);
+  });
+  applyLocks();
+  focus(S.sel, false);
+}
+
+function chain(id) {
+  const set = new Set([id]);
+  const walk = (k, dir) => (byId[k][dir] || []).forEach((x) => { if (!set.has(x)) { set.add(x); walk(x, dir); } });
+  walk(id, 'to'); walk(id, 'from');
+  return set;
+}
+
+function drawWires() {
+  const svg = $('#wires'); const ov = $('#ov');
+  if (!S.sel || S.tab !== 'ov') { svg.innerHTML = ''; return; }
+  const set = chain(S.sel);
+  const R = ov.getBoundingClientRect();
+  const box = (id) => { const el = $(`.node[data-id="${id}"]`, ov); const r = el.getBoundingClientRect(); return { l: r.left - R.left, r: r.right - R.left, y: r.top - R.top + r.height / 2 }; };
+  let paths = '';
+  set.forEach((a) => byId[a].to.forEach((b) => {
+    if (!set.has(b)) return;
+    const A = box(a), B = box(b), na = byId[a], nb = byId[b];
+    let d;
+    if (na.col === nb.col) { const x = A.r, bx = B.r; d = `M${x},${A.y} C${x + 46},${A.y} ${bx + 46},${B.y} ${bx},${B.y}`; }
+    else { const x1 = A.r, x2 = B.l, m = (x2 - x1) / 2; d = `M${x1},${A.y} C${x1 + m},${A.y} ${x2 - m},${B.y} ${x2},${B.y}`; }
+    const lk = locked(na.pkg) || locked(nb.pkg);
+    paths += `<path class="w on${lk ? ' lockw' : ''}" d="${d}" marker-end="url(#arr)"/>`;
+  }));
+  svg.innerHTML = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e58a5c"/></marker></defs>${paths}`;
+}
+
+function focus(id, open = true) {
+  S.sel = id;
+  const ov = $('#ov');
+  ov.classList.toggle('focus', !!id);
+  const set = id ? chain(id) : new Set();
+  $$('.node', ov).forEach((el) => { el.classList.toggle('hi', set.has(el.dataset.id)); el.classList.toggle('sel', el.dataset.id === id); });
+  drawWires();
+  if (id && open) {
+    openDrawer(id);
+    const r = $(`.node[data-id="${id}"]`, ov).getBoundingClientRect();
+    const lim = innerHeight * 0.5;
+    if (r.bottom > lim || r.top < 70) scrollBy({ top: r.top - lim / 2, behavior: 'smooth' });
+    setTimeout(drawWires, 450);
+  }
+}
+
+function nodeChip(id) {
+  const n = byId[id];
+  return `<button class="chip" data-go="${id}"><span class="dot" style="background:${ACTORS[n.a].c}"></span>${esc(n.t)}</button>`;
+}
+
+function qCard(qid) {
+  return `<div class="qcard"><div class="qh"><span class="qmark">?</span><span>${esc(QS[qid].t)}</span></div>
+    <textarea class="ans" data-q="${qid}" placeholder="Görüşmede cevabı buraya not alın…">${esc(answers[qid] || '')}</textarea></div>`;
+}
+
+function openDrawer(id) {
+  const n = byId[id], A = ACTORS[n.a];
+  const dr = $('#drawer');
+  dr.innerHTML = `<div class="dr-in">
+    <div class="dr-h"><div class="row"><span class="who"><span class="av" style="background:${A.c}">${A.l}</span>${A.name}${n.col === 'in' ? ' girer' : n.col === 'out' ? ' görür' : ''}</span><button class="x" data-close title="Kapat (Esc)">✕</button></div>
+      <h3>${esc(n.t)}</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${tag(n.pkg)}<span style="font-size:12.5px;color:var(--muted)">${n.pkg === 'T' ? 'Tüm paketlerde' : n.pkg === 'S' ? 'Standart ve Plus pakette' : 'Yalnızca Plus pakette'}</span></div>
+      ${locked(n.pkg) ? `<div class="lockbox">Seçili pakette bu kısım yok. ${PKG_NAME[n.pkg]} pakette gelir.</div>` : ''}</div>
+    <div class="dr-b">
+      <div class="dr-sec"><h4>Ne oluyor</h4><p>${esc(n.d)}</p></div>
+      ${n.from?.length ? `<div class="dr-sec"><h4>Nereden geliyor</h4><div class="chips">${n.from.map(nodeChip).join('')}</div></div>` : ''}
+      ${n.to.length ? `<div class="dr-sec"><h4>Nereye gidiyor</h4><div class="chips">${n.to.map(nodeChip).join('')}</div></div>` : ''}
+    </div>
+    <div class="dr-q">${n.q?.length ? `<div class="dr-sec"><h4>Netleştirelim</h4></div>${n.q.map(qCard).join('')}` : `<div class="dr-sec"><h4>Netleştirelim</h4><p style="color:var(--muted);font-size:14px">Bu kutu için açık soru yok. Yanlış gördüğünüz bir şey varsa görüşmede not alalım.</p></div>`}</div>
+  </div>`;
+  dr.classList.add('open');
+  document.body.classList.add('sheet');
+}
+function closeDrawer() { $('#drawer').classList.remove('open'); document.body.classList.remove('sheet'); focus(null, false); }
+
+function applyLocks() {
+  $$('[data-pkgx]').forEach((el) => el.classList.toggle('locked', locked(el.dataset.pkgx)));
+  $$('.node').forEach((el) => el.classList.toggle('locked', locked(byId[el.dataset.id].pkg)));
+  $$('#pkgSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.pkg === S.pkg));
+  drawWires();
+}
+
+/* ---------- lesson walk ---------- */
+const STEPS = [
+  { time: 'Ders sabahı · 09.00', a: 'sys', t: 'Hatırlatma gider', pkg: 'S',
+    text: 'Sistem haftalık programa bakar ve dersi olan veliye hatırlatma gönderir. Sizin ya da öğretmenin bir şey yapmasına gerek yok.',
+    list: ['Bildirim veli telefonuna gelir.', 'Ders saati ve Zoom/Meet bağlantısı bildirimin içindedir.'], q: ['q7'], node: 'p-bildirim' },
+  { time: 'Ders saati · 18.00', a: 'veli', t: 'Veli derse katılır', pkg: 'S',
+    text: 'Veli bildirimdeki ya da uygulamadaki "Derse katıl" butonuna dokunur ve Zoom ya da Meet açılır. Ders her zamanki gibi Zoom/Meet\'te yapılır.',
+    list: ['Link aramaya, WhatsApp\'tan link göndermeye gerek kalmaz.'], node: 'out-veli-program' },
+  { time: 'Ders bitince · 19.00', a: 'ogr', t: 'Öğretmen dersi işler', pkg: 'T',
+    text: 'Öğretmen "Ders yapıldı" der, sesli raporunu ve dersten kısa video kesitini yükler. Artık size WhatsApp\'tan yazmaz.',
+    list: ['Öğretmen velinin numarasını görmez.', 'Bu kayıt ay sonu maaş tablosuna da işlenir.'], q: ['q4', 'q5'], node: 'in-yapildi' },
+  { time: 'Birkaç dakika sonra', a: 'sys', t: 'Sistem raporu hazırlar', pkg: 'S',
+    text: 'Sistem ses kaydını yazıya döker ve kısa bir ders raporu hazırlar. Rapor, ses kaydı ve video onay kutunuza düşer.',
+    list: ['Plus pakette işlenen konular gelişim haritasına da eklenir.'], node: 'p-yazi' },
+  { time: 'Akşam · size uygun bir anda', a: 'siz', t: 'Siz onaylarsınız', pkg: 'T',
+    text: 'Onay kutusunda raporu okursunuz, isterseniz bir kelimesini düzeltirsiniz ve "Onayla"ya basarsınız. Kaydı baştan sona dinlemeniz gerekmez.',
+    list: ['Onaylamadığınız hiçbir şey veliye gitmez.'], q: ['q4'], node: 'p-onay' },
+  { time: 'Onayın hemen ardından', a: 'veli', t: 'Veli raporu görür', pkg: 'T',
+    text: 'Rapor ve video velinin ders defterine tarihiyle eklenir. Veliye "Yeni ders raporu geldi" bildirimi gider ve kalan ders 1 azalır.',
+    list: ['Veli isterse ses kaydını da dinler.', 'Plus pakette veli asistana "Bu derste ne yaptılar?" diye sorabilir.'], q: ['q2'], node: 'out-veli-rapor' },
+  { time: 'Ay sonu', a: 'sys', t: 'Ay sonu tabloları hazır', pkg: 'P',
+    text: 'Ay boyunca öğretmenlerin girdiği "ders yapıldı" kayıtlarından her öğretmenin maaş tablosu ve ders takip listesi kendiliğinden hazırlanır. Veliye aylık gelişim raporu gider.',
+    list: ['Elle giriş ve öğretmenin notlarıyla karşılaştırma yok.', 'Tabloyu PDF ya da Excel olarak indirebilirsiniz.', 'Ders takip listesi tüm paketlerde; maaş tablosu ve gelişim raporu Plus pakette.'], q: ['q1', 'q3'], node: 'p-maas' },
+];
+
+const MAAS = [
+  ['Ada Y.', '01.11 · 08.11 · 15.11 · 22.11 · 29.11', 5],
+  ['Kerem T.', '03.11 · 10.11 · 17.11 · 24.11', 4],
+  ['Defne A.', '05.11 · 12.11 · 19.11 · 26.11', 4],
+  ['Deniz A.', '05.11 · 12.11 · 19.11 · 26.11', 4],
+];
+
+function renderWalk() {
+  const i = S.step, st = STEPS[i], A = ACTORS[st.a];
+  $('#steps').innerHTML = STEPS.map((s, k) => `<button class="st${k === i ? ' on' : k < i ? ' done' : ''}" data-step="${k}"><i>${k < i ? '✓' : k + 1}</i><span><b>${esc(s.t)}</b><span>${esc(s.time)}</span></span></button>`).join('');
+  const lk = locked(st.pkg);
+  $('#scene').innerHTML = `
+    <div class="sc-time"><span>${esc(st.time)}</span>${tag(st.pkg)}</div>
+    <div class="sc-who"><div class="avbig" style="background:${A.c}">${A.l}</div><div><b>${esc(st.t)}</b><small>${A.name}${A.sub ? ' · ' + A.sub : ''}</small></div></div>
+    ${lk ? `<div class="locked-step">Bu adım seçili pakette yok; ${PKG_NAME[st.pkg]} pakette gelir.</div>` : ''}
+    <p class="sc-text">${esc(st.text)}</p>
+    <div class="sc-list">${st.list.map((x) => `<div>${esc(x)}</div>`).join('')}</div>
+    <button class="chip" data-go="${st.node}" style="align-self:flex-start">Genel bakışta göster →</button>
+    <div class="sc-q">${(st.q || []).map(qCard).join('')}</div>
+    <div class="sc-nav"><button class="nbtn gh" data-prev ${i === 0 ? 'disabled' : ''}>← Geri</button><span class="kbd">Klavyede ← → ile de ilerleyebilirsiniz</span><button class="nbtn pri" data-next ${i === STEPS.length - 1 ? 'disabled' : ''}>İleri →</button></div>`;
+  renderState(i);
+}
+
+function renderState(i) {
+  const pk = S.pkg;
+  const notifs = [];
+  if (i >= 0 && pk >= 2) notifs.push(['Sihirli Matematik', 'Bugün 18.00\'de Sihirli Matematik dersiniz var.', 'Derse katıl']);
+  if (i >= 5 && pk >= 2) notifs.push(['Sihirli Matematik', 'Elif Hoca\'nın bugünkü ders raporu geldi.', 'Raporu aç']);
+  const kalan = i >= 5 ? 16 : 17;
+  const inbox = i === 2 ? 'raw' : i === 3 ? 'ready' : i === 4 ? 'ready' : null;
+  const done = i >= 5;
+  const logged = i >= 2 ? 17 : 16;
+  const ping = { 0: 'w-phone', 2: 'w-inbox', 3: 'w-inbox', 4: 'w-inbox', 5: 'w-kalan', 6: 'w-maas' }[i];
+
+  $('#state').innerHTML = `<h3>Sistemde şu an</h3>
+    <div class="wd" id="w-phone" data-pkgx="S"><div class="wd-h"><b><span class="dot" style="background:var(--veli)"></span>Velinin telefonu</b><small>Bildirimler</small></div>
+      ${pk < 2 ? '<p class="empty">Temel pakette telefon bildirimi yok.</p>' : notifs.length ? notifs.map((n) => `<div class="notif"><div class="ap">SM</div><div><b>${n[0]}</b>${n[1]}<br><span class="act">${n[2]} →</span></div></div>`).join('') : '<p class="empty">Henüz bildirim yok.</p>'}</div>
+    <div class="wd" id="w-inbox"><div class="wd-h"><b><span class="dot" style="background:var(--siz)"></span>Onay kutunuz</b><small>${inbox ? '1 bekliyor' : 'Boş'}</small></div>
+      ${inbox ? `<div class="inbox-item"><span class="av" style="background:var(--ogr)">Ö</span><span>Elif Hoca · Ada Y.<br><span style="color:var(--muted)">${inbox === 'raw' ? 'Ses kaydı ve video yüklendi' : (pk >= 2 ? 'Yazılı rapor hazır · ses · video' : 'Ses kaydı · video')}</span></span><span class="st2" style="background:${i === 4 ? 'var(--ogr-soft)' : 'var(--q-soft)'};color:${i === 4 ? 'var(--ogr)' : '#7a5a06'}">${i === 4 ? 'Onaylanıyor' : 'Bekliyor'}</span></div>` : `<p class="empty">${done ? 'Rapor onaylandı ve veliye gönderildi.' : 'Bekleyen rapor yok.'}</p>`}</div>
+    <div class="wd" id="w-kalan"><div class="wd-h"><b><span class="dot" style="background:var(--ogr)"></span>Kalan ders · Ada Y.</b><small>24 derslik paket</small></div>
+      <div class="meter"><b>${kalan}</b><span>ders kaldı</span></div><div class="track"><i style="width:${(kalan / 24) * 100}%"></i></div></div>
+    <div class="wd" id="w-maas" data-pkgx="P"><div class="wd-h"><b><span class="dot" style="background:var(--siz)"></span>Maaş tablosu · Elif Hoca</b><small>Kasım</small></div>
+      ${pk < 3 ? '<p class="empty">Maaş tablosu Plus pakette. Ders takip listesi tüm paketlerde.</p>' : i < 6 ? `<p class="empty" style="margin-bottom:8px">Bu ay işlenen ders: <b style="color:var(--ink)">${logged}</b>. Tablo ay sonunda kendiliğinden hazırlanır.</p><div class="ghost-t">${maasTable(false)}</div>` : maasTable(true)}</div>`;
+  if (ping) { const el = $('#' + ping); el.classList.add('ping'); setTimeout(() => el.classList.remove('ping'), 1200); }
+}
+
+function maasTable(full) {
+  const rows = MAAS.map((r, k) => `<tr${full && k === 0 ? ' class="new"' : ''}><td>${r[0]}</td><td>${r[2]}</td><td>${(r[2] * 500).toLocaleString('tr-TR')} TL</td></tr>`).join('');
+  const tot = MAAS.reduce((s, r) => s + r[2], 0);
+  return `<table class="mt"><thead><tr><th>Öğrenci</th><th>Ders</th><th>Toplam</th></tr></thead><tbody>${rows}<tr class="tot"><td>Elif Hoca</td><td>${tot}</td><td>${(tot * 500).toLocaleString('tr-TR')} TL</td></tr></tbody></table>
+    ${full ? '<p class="empty" style="margin-top:8px">Ders ücreti: 500 TL · Tarihler tabloda öğrenci öğrenci yazılı. PDF / Excel indir.</p>' : ''}`;
+}
+
+/* ---------- swimlanes ---------- */
+const LCOLS = [['Başlangıçta', 'bir kez'], ['Her hafta', 'sabit program'], ['Ders sabahı', ''], ['Ders saati', ''], ['Dersten sonra', ''], ['Ay sonu', '']];
+const LROWS = [
+  ['siz', [
+    [['Öğrenci, veli ve paketleri girer', 'T', 'in-kayit'], ['Öğretmen ders ücretlerini girer', 'P', 'in-ucret']],
+    [['Programı ve Zoom/Meet linklerini girer; değişince günceller', 'S', 'in-program']],
+    [], [],
+    [['Raporu okur ve onaylar', 'T', 'p-onay'], ['Ödemeleri "ödendi" işaretler', 'T', 'in-odeme']],
+    [['Maaş tablosunu kontrol eder, indirir', 'P', 'out-siz-maas'], ['Deneme dersi taleplerine bakar', 'P', 'out-siz-deneme']],
+  ]],
+  ['ogr', [
+    [['Kendi giriş bilgisini alır', 'T', 'out-ogr-program']],
+    [['Kendi programını görür', 'S', 'out-ogr-program']],
+    [],
+    [['Dersi Zoom/Meet\'te yapar', 'S', 'out-ogr-program']],
+    [['"Ders yapıldı" der; ses kaydı ve video yükler', 'T', 'in-yapildi']],
+    [['Kendi ay özetini görür', 'P', 'out-ogr-ozet']],
+  ]],
+  ['sys', [
+    [['Hesapları açar, kardeşleri bağlar', 'T', 'p-arsiv']],
+    [],
+    [['Veliye ders hatırlatması gönderir', 'S', 'p-bildirim']],
+    [],
+    [['Sesi yazılı rapora çevirir', 'S', 'p-yazi'], ['Onaydan sonra veliye açar, kalan dersi düşer', 'T', 'p-sayac']],
+    [['Maaş tablosu ve takip listesi', 'P', 'p-maas'], ['Aylık gelişim raporu', 'P', 'p-aylik']],
+  ]],
+  ['veli', [
+    [['Giriş bilgisini alır, sistemi ana ekrana ekler', 'T', 'out-veli-bildirim']],
+    [['Programı görür', 'S', 'out-veli-program']],
+    [['Hatırlatma bildirimini alır', 'S', 'out-veli-bildirim']],
+    [['"Derse katıl" ile girer', 'S', 'out-veli-program']],
+    [['Raporu, videoyu, kalan dersi görür', 'T', 'out-veli-rapor'], ['Asistana soru sorar', 'P', 'in-soru']],
+    [['Aylık gelişim raporunu alır', 'P', 'out-veli-pdf']],
+  ]],
+];
+
+function renderLanes() {
+  let h = `<div class="lh">Kim</div>` + LCOLS.map((c) => `<div class="lh">${c[0]}${c[1] ? `<small>${c[1]}</small>` : ''}</div>`).join('');
+  LROWS.forEach(([a, cells]) => {
+    const A = ACTORS[a];
+    h += `<div class="lr"><span class="av" style="background:${A.c}">${A.l}</span>${A.name}<small>${A.sub}</small></div>`;
+    h += cells.map((cell) => `<div class="lc">${cell.map(([t, p, go]) => `<button class="act-c" data-pkgx="${p}" data-go="${go}" style="--c:${A.c}"><span>${esc(t)}</span><span class="r">${tag(p)}</span></button>`).join('')}</div>`).join('');
+  });
+  $('#lgrid').innerHTML = h;
+  applyLocks();
+}
+
+/* ---------- questions panel ---------- */
+function qCount() { $('#qCount').textContent = Object.keys(QS).length; }
+function openQs() {
+  $('#qbox').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Netleştirmemiz gerekenler</h3><button class="x" data-qclose>✕</button></div>
+    <p>Görüşmede bu soruların üzerinden geçelim. Cevapları buraya not alabilirsiniz; bu bilgisayarda saklanır.</p>
+    ${Object.entries(QS).map(([k, q], i) => `<div class="qitem${answers[k] ? ' ok' : ''}"><span class="qmark">${answers[k] ? '✓' : i + 1}</span><div><b>${esc(q.t)}</b><div class="where">${esc(q.w)}</div><textarea class="ans" data-q="${k}" placeholder="Cevap…">${esc(answers[k] || '')}</textarea></div></div>`).join('')}`;
+  $('#qpanel').classList.add('open');
+}
+
+/* ---------- tabs & events ---------- */
+function setTab(t) {
+  S.tab = t;
+  $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+  ['ov', 'walk', 'lanes'].forEach((k) => ($('#v-' + k).hidden = k !== t));
+  if (t !== 'ov') { $('#drawer').classList.remove('open'); document.body.classList.remove('sheet'); }
+  if (t === 'walk') renderWalk();
+  if (t === 'lanes') renderLanes();
+  if (t === 'ov') requestAnimationFrame(drawWires);
+  history.replaceState(null, '', '#' + t);
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const node = t.closest('.node');
+  if (node) { focus(S.sel === node.dataset.id ? null : node.dataset.id); if (!S.sel) closeDrawer(); return; }
+  const go = t.closest('[data-go]');
+  if (go) { setTab('ov'); focus(go.dataset.go); $(`.node[data-id="${go.dataset.go}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(drawWires, 400); return; }
+  if (t.closest('[data-close]')) return closeDrawer();
+  const tab = t.closest('#tabs button'); if (tab) return setTab(tab.dataset.tab);
+  const pk = t.closest('#pkgSeg button');
+  if (pk) { S.pkg = +pk.dataset.pkg; applyLocks(); if (S.tab === 'walk') renderWalk(); if (S.sel && $('#drawer').classList.contains('open')) openDrawer(S.sel); return; }
+  const st = t.closest('[data-step]'); if (st) { S.step = +st.dataset.step; return renderWalk(); }
+  if (t.closest('[data-next]')) { S.step = Math.min(S.step + 1, STEPS.length - 1); return renderWalk(); }
+  if (t.closest('[data-prev]')) { S.step = Math.max(S.step - 1, 0); return renderWalk(); }
+  if (t.closest('#qOpen')) return openQs();
+  if (t.closest('[data-qclose]') || t === $('#qpanel')) return $('#qpanel').classList.remove('open');
+  if (S.tab === 'ov' && S.sel && !t.closest('#drawer') && !t.closest('.ov')) closeDrawer();
+});
+document.addEventListener('input', (e) => {
+  const ta = e.target.closest('textarea.ans'); if (!ta) return;
+  const v = ta.value.trim(); if (v) answers[ta.dataset.q] = ta.value; else delete answers[ta.dataset.q];
+  saveAns();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('textarea')) return;
+  if (e.key === 'Escape') { $('#qpanel').classList.remove('open'); closeDrawer(); }
+  if (S.tab === 'walk' && e.key === 'ArrowRight') { S.step = Math.min(S.step + 1, STEPS.length - 1); renderWalk(); }
+  if (S.tab === 'walk' && e.key === 'ArrowLeft') { S.step = Math.max(S.step - 1, 0); renderWalk(); }
+});
+addEventListener('resize', () => requestAnimationFrame(drawWires));
+
+renderOv();
+qCount();
+const start = location.hash.slice(1);
+setTab(['ov', 'walk', 'lanes'].includes(start) ? start : 'ov');
+</script>
+</body>
+</html>
