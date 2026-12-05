@@ -75,36 +75,54 @@ h1.title { font-size: 40px; font-weight: 600; letter-spacing: -.04em; line-heigh
 .tag.P { color: var(--deep); border-color: #f2c9b2; background: var(--peach); }
 .qmark { width: 20px; height: 20px; border-radius: 50%; background: var(--q); color: var(--ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex: none; }
 
-/* ---------- overview ---------- */
-.hint { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: -8px 0 18px; }
-.ov { position: relative; display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0 110px; }
-.ov svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-.col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
-.col-h { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
-.col-h h2 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-.col-h span { font-size: 12.5px; color: var(--muted); }
-.grp { display: flex; flex-direction: column; gap: 8px; }
-.grp-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-.grp-h small { font-weight: 500; color: var(--muted); }
-.av { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; }
-.node { position: relative; text-align: left; width: 100%; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--ink)); border-radius: 12px; padding: 10px 12px 10px 13px; display: flex; flex-direction: column; gap: 3px; transition: opacity .2s, box-shadow .2s, transform .2s; }
-.node:hover { box-shadow: 0 4px 16px rgba(20,20,19,.08); }
-.node .nh { display: flex; align-items: center; gap: 8px; }
-.node b { font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; flex: 1; line-height: 1.25; }
-.node p { font-size: 12.8px; color: var(--muted); line-height: 1.38; }
-.node.proc { background: var(--sys-soft); }
-.node.sel { box-shadow: 0 0 0 2px var(--orange), 0 8px 24px rgba(229,138,92,.25); transform: translateY(-1px); }
-.ov.focus .node:not(.hi) { opacity: .28; }
-.node.locked { border-style: dashed; border-left-style: solid; opacity: .45; }
-.node.locked .lockl { display: inline-flex; }
-.lockl { display: none; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--deep); }
-.ov.focus .node.locked.hi { opacity: .6; }
-.privacy { background: #fff; border: 1px dashed #c9c5b9; border-radius: 12px; padding: 11px 13px; font-size: 13px; color: #3b3a36; display: flex; gap: 10px; }
-.privacy svg { color: var(--deep); margin-top: 1px; }
+/* ---------- overview: node map ---------- */
+.map { position: relative; height: calc(100vh - 120px); min-height: 560px; background-color: #fff; background-image: radial-gradient(circle, #e3dfd2 1px, transparent 1.3px); background-size: 24px 24px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
+.map.drag { cursor: grabbing; }
+.map svg#mapsvg { width: 100%; height: 100%; display: block; }
+.mctl { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(20,20,19,.06); z-index: 2; }
+.mctl button { width: 38px; height: 38px; display: grid; place-items: center; font-size: 18px; font-weight: 600; color: var(--ink); }
+.mctl button + button { border-top: 1px solid var(--line); }
+.mctl button:hover { background: var(--cream); }
+.mhint { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; color: var(--muted); z-index: 2; }
+.mhint b { color: var(--ink); font-weight: 600; }
+.mpriv { position: absolute; right: 14px; bottom: 14px; max-width: 340px; background: rgba(255,255,255,.96); border: 1px dashed #c9c5b9; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: #3b3a36; z-index: 2; display: flex; gap: 9px; }
+.mpriv svg { color: var(--deep); margin-top: 1px; }
+body.sheet .mhint, body.sheet .mpriv { display: none; }
 
-path.w { fill: none; stroke: #c9c5b9; stroke-width: 1.6; }
-path.w.on { stroke: var(--orange); stroke-width: 2.4; }
-path.w.lockw { stroke-dasharray: 5 5; }
+/* svg nodes */
+.edge { fill: none; stroke: #cfcabd; stroke-width: 1.6; transition: stroke .2s, opacity .2s; }
+.edge.lk { stroke-dasharray: 5 5; }
+.edge.on { stroke: var(--orange); stroke-width: 2.6; }
+.mp.focus .edge:not(.on) { opacity: .12; }
+.nd { cursor: pointer; transition: opacity .2s; }
+.nd .ring { fill: #fff; stroke-width: 2.4; }
+.nd .ico { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nd.proc .ring { fill: var(--sys-soft); }
+.nd:hover .ring { stroke-width: 3.4; }
+.nd.sel .halo { opacity: 1; }
+.nd .halo { fill: none; stroke: var(--orange); stroke-width: 6; opacity: 0; stroke-opacity: .35; }
+.mp.focus .nd:not(.hi) { opacity: .16; }
+.nd.locked { opacity: .38; }
+.nd.locked .ring { stroke-dasharray: 4 4; }
+.mp.focus .nd.locked.hi { opacity: .55; }
+.nlab { font-family: "Space Grotesk", system-ui, sans-serif; text-align: center; line-height: 1.22; pointer-events: none; }
+.nlab.l, .nlab.r { height: 68px; display: flex; flex-direction: column; justify-content: center; }
+.nlab.l { text-align: right; align-items: flex-end; }
+.nlab.r { text-align: left; align-items: flex-start; }
+.nlab.l > .tg, .nlab.r > .tg { display: none; }
+.nlab .tg.in { margin: 0 3px; vertical-align: 1px; }
+.nlab .tg { font-style: normal; }
+.nlab b { display: block; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.nlab span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.nlab .tg { display: inline-block; margin-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: #3b3a36; }
+.nlab .tg.S { color: var(--siz); border-color: #d6d4fa; background: var(--siz-soft); }
+.nlab .tg.P { color: var(--deep); border-color: #f2c9b2; background: var(--peach); }
+.nlab .lk { display: none; font-size: 10.5px; font-weight: 600; color: var(--deep); margin-top: 3px; }
+.nd.locked .nlab .lk { display: block; }
+.colh { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; fill: var(--ink); }
+.colh-s { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 12px; fill: var(--muted); }
+.grph { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+.colband { fill: var(--sys-soft); opacity: .55; }
 
 /* detail panel (bottom sheet) */
 .drawer { position: fixed; left: 50%; bottom: 0; width: min(1360px, calc(100% - 64px)); max-height: 46vh; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(20,20,19,.12); z-index: 50; transform: translate(-50%, 105%); transition: transform .28s ease; overflow-y: auto; }
@@ -124,10 +142,8 @@ path.w.lockw { stroke-dasharray: 5 5; }
 .chip .dot { width: 8px; height: 8px; }
 button.chip:hover { border-color: var(--orange); }
 body.sheet #v-ov { padding-bottom: 46vh; }
-.qcard { background: var(--q-soft); border: 1px solid #f1d98f; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.qcard { background: var(--q-soft); border: 1px solid #f1d98f; border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px; }
 .qcard .qh { display: flex; gap: 10px; font-weight: 600; font-size: 14px; color: #5c4405; }
-textarea.ans { width: 100%; min-height: 56px; resize: vertical; border: 1px solid #ecd48b; background: #fff; border-radius: 9px; padding: 8px 10px; font-size: 13.5px; }
-textarea.ans:focus { outline: 2px solid var(--q); border-color: transparent; }
 .lockbox { background: var(--peach); border-radius: 12px; padding: 11px 14px; font-size: 13.5px; color: var(--deep); font-weight: 500; }
 
 /* ---------- lesson walk ---------- */
@@ -273,8 +289,12 @@ textarea.ans:focus { outline: 2px solid var(--q); border-color: transparent; }
   </div>
 
   <section id="v-ov">
-    <p class="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9l10 4-4 2-2 4z"/><path d="M4 4l3 3M4 12h3M12 4v3"/></svg>Bir kutuya tıklayın: bilginin nereden geldiğini ve nereye gittiğini görün.</p>
-    <div class="ov" id="ov"><svg class="wires" id="wires"></svg></div>
+    <div class="map" id="map">
+      <svg id="mapsvg"><g id="mp" class="mp"></g></svg>
+      <div class="mctl"><button data-z="in" title="Yakınlaştır">+</button><button data-z="out" title="Uzaklaştır">−</button><button data-z="fit" title="Tümünü göster"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="mhint"><span><b>Sürükleyin:</b> haritada gezin</span><span><b>Tekerlek:</b> yakınlaştırın</span><span><b>Tıklayın:</b> bilginin yolunu görün</span></div>
+      <div class="mpriv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Kimse görmez:</b> öğretmen velinin, veli öğretmenin numarasını görmez. Her veli yalnızca kendi çocuğunu görür.</span></div>
+    </div>
   </section>
 
   <section id="v-walk" hidden>
@@ -321,9 +341,6 @@ const QS = {
   q6: { t: 'Anne ve baba aynı hesabı mı kullansın, yoksa ikisine ayrı giriş mi açılsın?', w: 'Öğrenci ve veli kaydı' },
   q7: { t: 'Ders programı değiştiğinde veliye otomatik bildirim gitsin mi, yoksa WhatsApp\'tan mı devam edelim?', w: 'Bildirimler' },
 };
-const ANS_KEY = 'vp-sistem-cevaplar';
-const answers = JSON.parse(localStorage.getItem(ANS_KEY) || '{}');
-const saveAns = () => localStorage.setItem(ANS_KEY, JSON.stringify(answers));
 
 /* ---------- nodes: what comes in, what happens, who sees what ---------- */
 const N = [
@@ -401,42 +418,171 @@ const byId = Object.fromEntries(N.map((n) => [n.id, n]));
 N.forEach((n) => (n.to ||= []));
 N.forEach((n) => n.to.forEach((t) => (byId[t].from ||= []).push(n.id)));
 
-const COLS = [
-  { k: 'in', h: 'Giren bilgiler', s: 'Kim ne girer', groups: ['siz', 'ogr', 'veli', 'yeni'], gsub: { siz: 'bir kez ya da değişince', ogr: 'her dersten sonra', veli: 'istediğinde', yeni: 'Instagram\'dan' } },
-  { k: 'proc', h: 'Sistemde olanlar', s: 'Otomatik', groups: ['sys'] },
-  { k: 'out', h: 'Kim ne görür', s: 'Çıkanlar', groups: ['veli', 'siz', 'ogr'] },
-];
-
 /* ---------- state ---------- */
 const S = { pkg: 3, tab: 'ov', sel: null, step: 0 };
 const locked = (pkg) => PKG[pkg] > S.pkg;
-
-const qmarks = (q) => (q || []).map(() => '<span class="qmark" title="Netleştirelim">?</span>').slice(0, 1).join('');
 const tag = (p) => `<span class="tag ${p}">${PKG_NAME[p]}</span>`;
-const lockl = (p) => `<span class="lockl">🔒 ${PKG_NAME[p]} pakette</span>`;
+
+/* ---------- node map ---------- */
+const ICONS = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  box: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+  wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 10h18"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>',
+  game: '<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v4M5 13h4M15 12h.01M18 14h.01"/>',
+  check: '<path d="M4 12l5 5L20 6"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4V5z"/>',
+  form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  text: '<path d="M4 6h16M4 12h10M4 18h13"/>',
+  inbox: '<path d="M3 13l3-8h12l3 8v6H3v-6z"/><path d="M3 13h5l1 2h6l1-2h5"/>',
+  count: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4l2-2z"/><path d="M10 21h4"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pdf: '<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  link: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+};
+const NICON = {
+  'in-kayit': 'user', 'in-paket': 'box', 'in-odeme': 'wallet', 'in-program': 'cal', 'in-ucret': 'coin', 'in-oyun': 'game',
+  'in-yapildi': 'check', 'in-ses': 'mic', 'in-video': 'video', 'in-soru': 'chat', 'in-deneme': 'form',
+  'p-yazi': 'text', 'p-onay': 'inbox', 'p-sayac': 'count', 'p-arsiv': 'archive', 'p-bildirim': 'bell', 'p-takip': 'list',
+  'p-maas': 'table', 'p-konu': 'chart', 'p-aylik': 'pdf', 'p-asistan': 'bot', 'p-deneme': 'inbox',
+  'out-veli-rapor': 'video', 'out-veli-kalan': 'count', 'out-veli-odeme': 'wallet', 'out-veli-program': 'link', 'out-veli-odev': 'game',
+  'out-veli-bildirim': 'bell', 'out-veli-harita': 'chart', 'out-veli-pdf': 'pdf', 'out-veli-asistan': 'bot',
+  'out-siz-onay': 'inbox', 'out-siz-ogr': 'user', 'out-siz-takip': 'list', 'out-siz-maas': 'table', 'out-siz-deneme': 'form',
+  'out-ogr-program': 'cal', 'out-ogr-ozet': 'table',
+};
+const GSUB = { in: { siz: 'bir kez ya da değişince', ogr: 'her dersten sonra', veli: 'istediğinde', yeni: 'Instagram\'dan' }, out: { veli: '', siz: '', ogr: '' } };
+const R = 24, DX = 250, DYS = 70, HEAD = 34, GAP = 22, LW = 210, PLW = 190;
+
+function layout() {
+  const lay = {};
+  const L = (id) => {
+    if (lay[id] != null) return lay[id];
+    const n = byId[id];
+    if (n.col === 'in') return (lay[id] = 0);
+    const ps = (n.from || []).filter((f) => byId[f].col !== 'out');
+    return (lay[id] = 1 + Math.max(0, ...ps.map((f) => (byId[f].col === 'in' ? 0 : L(f)))));
+  };
+  N.filter((n) => n.col !== 'out').forEach((n) => L(n.id));
+  const maxP = Math.max(...N.filter((n) => n.col === 'proc').map((n) => lay[n.id]));
+  N.filter((n) => n.col === 'out').forEach((n) => (lay[n.id] = maxP + 1));
+  const pos = {}, heads = [];
+  const xOf = (l) => (l === 0 ? 0 : l === maxP + 1 ? (maxP + 1) * DX + 60 : l * DX + 40);
+  const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0);
+  const yOfIds = (ids) => ids.map((f) => pos[f]?.y).filter((y) => y != null);
+
+  // stacked side columns (inputs, outputs) with actor groups
+  const stack = (l, order, sortFn) => {
+    const c = N.filter((n) => lay[n.id] === l);
+    const gs = order.map((a) => ({ a, items: c.filter((n) => n.a === a) })).filter((g) => g.items.length);
+    if (sortFn) gs.forEach((g) => g.items.sort(sortFn));
+    const h = gs.reduce((t, g) => t + HEAD + g.items.length * DYS, 0) + (gs.length - 1) * GAP;
+    let y = -h / 2;
+    gs.forEach((g) => {
+      heads.push({ x: xOf(l), y: y + 12, a: g.a, l });
+      y += HEAD;
+      g.items.forEach((n) => { pos[n.id] = { x: xOf(l), y: y + DYS / 2, side: l === 0 ? 'l' : 'r' }; y += DYS; });
+      y += GAP;
+    });
+    return h;
+  };
+  const hIn = stack(0, ['siz', 'ogr', 'veli', 'yeni']);
+  // spread processing layers over the full height
+  const placeProc = (H, key) => {
+    for (let l = 1; l <= maxP; l++) {
+      const c = N.filter((n) => lay[n.id] === l).sort((x, y) => key(x) - key(y));
+      const step = Math.min(170, Math.max(118, H / c.length));
+      const h = (c.length - 1) * step;
+      c.forEach((n, k) => (pos[n.id] = { x: xOf(l), y: -h / 2 + k * step, side: 'b' }));
+    }
+  };
+  placeProc(hIn, (n) => avg(yOfIds(n.from || [])));
+  const hOut = stack(maxP + 1, ['veli', 'siz', 'ogr'], (a, b) => avg(yOfIds(a.from || [])) - avg(yOfIds(b.from || [])));
+  // second pass: pull processing nodes toward both parents and children
+  placeProc(Math.max(hIn, hOut) * 0.92, (n) => avg([...yOfIds(n.from || []), ...yOfIds(n.to || [])]));
+  return { pos, heads, maxP, xOf, H: Math.max(hIn, hOut) };
+}
+
+const M = { k: 1, tx: 0, ty: 0, ready: false };
+let LAY;
 
 function renderOv() {
-  const ov = $('#ov');
-  $$('.col', ov).forEach((c) => c.remove());
-  COLS.forEach((c) => {
-    const col = document.createElement('div');
-    col.className = 'col';
-    let html = `<div class="col-h"><h2>${c.h}</h2><span>${c.s}</span></div>`;
-    c.groups.forEach((g) => {
-      const items = N.filter((n) => n.col === c.k && n.a === g);
-      if (!items.length) return;
-      const A = ACTORS[g];
-      html += `<div class="grp">${c.k !== 'proc' ? `<div class="grp-h"><span class="av" style="background:${A.c}">${A.l}</span>${A.name}${c.gsub?.[g] ? ` <small>· ${c.gsub[g]}</small>` : ''}</div>` : ''}
-        ${items.map((n) => `<button class="node${n.col === 'proc' ? ' proc' : ''}" data-id="${n.id}" style="--c:${ACTORS[n.a].c}">
-          <span class="nh"><b>${esc(n.t)}</b>${qmarks(n.q)}${tag(n.pkg)}</span>
-          <p>${esc(n.s)}</p>${lockl(n.pkg)}</button>`).join('')}</div>`;
-    });
-    if (c.k === 'out') html += `<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Kimse görmez:</b> öğretmen velinin, veli öğretmenin telefon numarasını görmez. Her veli yalnızca kendi çocuğunu görür.</span></div>`;
-    col.innerHTML = html;
-    ov.appendChild(col);
+  LAY = layout();
+  const { pos, heads, maxP, xOf, H } = LAY;
+  const top = -H / 2 - 110, bot = H / 2 + 40;
+  let h = '';
+  h += `<rect class="colband" x="${xOf(1) - 125}" y="${top + 40}" width="${xOf(maxP) - xOf(1) + 250}" height="${bot - top - 40}" rx="30"/>`;
+  [[xOf(0) - R - 12 - LW / 2, 'Giren bilgiler', 'Kim ne girer'], [(xOf(1) + xOf(maxP)) / 2, 'Sistemde olanlar', 'Otomatik'], [xOf(maxP + 1) + R + 12 + LW / 2, 'Kim ne görür', 'Çıkanlar']].forEach(([x, t, st]) => {
+    h += `<text class="colh" x="${x}" y="${top + 74}" text-anchor="middle">${t}</text><text class="colh-s" x="${x}" y="${top + 94}" text-anchor="middle">${st}</text>`;
   });
+  N.forEach((a) => a.to.forEach((b) => {
+    const A = pos[a.id], B = pos[b];
+    const x1 = A.x + R + 2, x2 = B.x - R - 8, m = Math.max(70, (x2 - x1) * 0.5);
+    h += `<path class="edge" data-a="${a.id}" data-b="${b}" d="M${x1},${A.y} C${x1 + m},${A.y} ${x2 - m},${B.y} ${x2},${B.y}" marker-end="url(#ar)"/>`;
+  }));
+  heads.forEach((g) => {
+    const A = ACTORS[g.a];
+    const sub = GSUB[g.l === 0 ? 'in' : 'out'][g.a];
+    const label = `${A.name}${sub ? ' · ' + sub : ''}`;
+    const w = 26 + label.length * 6.6;
+    const x = g.l === 0 ? g.x - R - 12 - w : g.x + R + 12;
+    h += `<g transform="translate(${x},${g.y})"><rect y="-12" width="${w}" height="24" rx="12" fill="#fff" stroke="${A.c}" stroke-width="1.4"/><text class="grph" x="${w / 2}" text-anchor="middle" y="4.5" fill="${A.c}">${label}</text></g>`;
+  });
+  N.forEach((n) => {
+    const p = pos[n.id], A = ACTORS[n.a];
+    const q = n.q?.length ? `<g transform="translate(${R - 4},${-R + 2})"><circle r="9" fill="var(--q)" stroke="#fff" stroke-width="2"/><text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#141413" font-family="Space Grotesk">?</text></g>` : '';
+    const lab = `<div xmlns="http://www.w3.org/1999/xhtml" class="nlab ${p.side}"><b>${p.side === 'b' ? esc(n.t) : (p.side === 'l' ? `<em class="tg in ${n.pkg}">${PKG_NAME[n.pkg]}</em> ` : '') + esc(n.t) + (p.side === 'r' ? ` <em class="tg in ${n.pkg}">${PKG_NAME[n.pkg]}</em>` : '')}</b><span>${esc(n.s)}</span><em class="tg ${n.pkg}">${PKG_NAME[n.pkg]}</em><span class="lk">🔒 ${PKG_NAME[n.pkg]} pakette</span></div>`;
+    const fo = p.side === 'b' ? `<foreignObject x="${-PLW / 2}" y="${R + 6}" width="${PLW}" height="86">${lab}</foreignObject>`
+      : p.side === 'l' ? `<foreignObject x="${-R - 12 - LW}" y="-34" width="${LW}" height="68">${lab}</foreignObject>`
+      : `<foreignObject x="${R + 12}" y="-34" width="${LW}" height="68">${lab}</foreignObject>`;
+    h += `<g class="nd${n.col === 'proc' ? ' proc' : ''}" data-id="${n.id}" transform="translate(${p.x},${p.y})">
+      <circle class="halo" r="${R + 6}"/><circle class="ring" r="${R}" stroke="${A.c}"/>
+      <g class="ico" transform="translate(-10,-10) scale(.84)" stroke="${A.c}">${ICONS[NICON[n.id]] || ICONS.eye}</g>${q}${fo}</g>`;
+  });
+  $('#mapsvg').innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cfcabd"/></marker><marker id="aro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e58a5c"/></marker></defs><g id="mp" class="mp">${h}</g>`;
   applyLocks();
   focus(S.sel, false);
+  M.ready = true;
+  if (!M.fitted) requestAnimationFrame(() => fit(false)); else applyT();
+}
+
+function applyT(anim) {
+  const g = $('#mp');
+  g.style.transition = anim ? 'transform .45s ease' : 'none';
+  g.style.transform = `translate(${M.tx}px,${M.ty}px) scale(${M.k})`;
+}
+function fit(anim = true) {
+  const g = $('#mp'); const prev = g.style.transform; g.style.transform = 'none';
+  const b = g.getBBox(); g.style.transform = prev;
+  const W = $('#map').clientWidth, H = $('#map').clientHeight;
+  if (!W) return;
+  M.fitted = true;
+  M.k = Math.min(W / (b.width + 60), H / (b.height + 60), 1.1);
+  M.tx = W / 2 - (b.x + b.width / 2) * M.k;
+  M.ty = H / 2 - (b.y + b.height / 2) * M.k;
+  applyT(anim);
+}
+function zoomAt(f, cx, cy, anim) {
+  const k = Math.min(2.4, Math.max(0.3, M.k * f));
+  M.tx = cx - (cx - M.tx) * (k / M.k);
+  M.ty = cy - (cy - M.ty) * (k / M.k);
+  M.k = k; applyT(anim);
+}
+function centerOn(id, anim = true) {
+  const p = LAY.pos[id]; if (!p) return;
+  const W = $('#map').clientWidth, H = $('#map').clientHeight;
+  if (M.k < 0.75) M.k = 0.85;
+  M.tx = W / 2 - p.x * M.k;
+  M.ty = (document.body.classList.contains('sheet') ? H * 0.32 : H / 2) - p.y * M.k;
+  applyT(anim);
 }
 
 function chain(id) {
@@ -446,40 +592,59 @@ function chain(id) {
   return set;
 }
 
-function drawWires() {
-  const svg = $('#wires'); const ov = $('#ov');
-  if (!S.sel || S.tab !== 'ov') { svg.innerHTML = ''; return; }
-  const set = chain(S.sel);
-  const R = ov.getBoundingClientRect();
-  const box = (id) => { const el = $(`.node[data-id="${id}"]`, ov); const r = el.getBoundingClientRect(); return { l: r.left - R.left, r: r.right - R.left, y: r.top - R.top + r.height / 2 }; };
-  let paths = '';
-  set.forEach((a) => byId[a].to.forEach((b) => {
-    if (!set.has(b)) return;
-    const A = box(a), B = box(b), na = byId[a], nb = byId[b];
-    let d;
-    if (na.col === nb.col) { const x = A.r, bx = B.r; d = `M${x},${A.y} C${x + 46},${A.y} ${bx + 46},${B.y} ${bx},${B.y}`; }
-    else { const x1 = A.r, x2 = B.l, m = (x2 - x1) / 2; d = `M${x1},${A.y} C${x1 + m},${A.y} ${x2 - m},${B.y} ${x2},${B.y}`; }
-    const lk = locked(na.pkg) || locked(nb.pkg);
-    paths += `<path class="w on${lk ? ' lockw' : ''}" d="${d}" marker-end="url(#arr)"/>`;
-  }));
-  svg.innerHTML = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e58a5c"/></marker></defs>${paths}`;
-}
-
 function focus(id, open = true) {
   S.sel = id;
-  const ov = $('#ov');
-  ov.classList.toggle('focus', !!id);
+  const g = $('#mp'); if (!g) return;
+  g.classList.toggle('focus', !!id);
   const set = id ? chain(id) : new Set();
-  $$('.node', ov).forEach((el) => { el.classList.toggle('hi', set.has(el.dataset.id)); el.classList.toggle('sel', el.dataset.id === id); });
-  drawWires();
+  $$('.nd', g).forEach((el) => { el.classList.toggle('hi', set.has(el.dataset.id)); el.classList.toggle('sel', el.dataset.id === id); });
+  $$('.edge', g).forEach((el) => { const on = set.has(el.dataset.a) && set.has(el.dataset.b); el.classList.toggle('on', on); el.setAttribute('marker-end', on ? 'url(#aro)' : 'url(#ar)'); });
   if (id && open) {
     openDrawer(id);
-    const r = $(`.node[data-id="${id}"]`, ov).getBoundingClientRect();
-    const lim = innerHeight * 0.5;
-    if (r.bottom > lim || r.top < 70) scrollBy({ top: r.top - lim / 2, behavior: 'smooth' });
-    setTimeout(drawWires, 450);
+    const el = $(`.nd[data-id="${id}"]`, g), r = el.getBoundingClientRect(), mr = $('#map').getBoundingClientRect();
+    const visBottom = Math.min(mr.bottom, innerHeight * 0.52);
+    if (r.bottom > visBottom || r.top < mr.top || r.left < mr.left || r.right > mr.right) centerOn(id);
   }
 }
+
+/* pan & zoom */
+(() => {
+  const map = $('#map');
+  let drag = null;
+  map.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.mctl, .mhint, .mpriv')) return;
+    drag = { x: e.clientX, y: e.clientY, tx: M.tx, ty: M.ty, moved: false, id: e.target.closest('.nd')?.dataset.id };
+    map.setPointerCapture(e.pointerId);
+  });
+  map.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true; map.classList.add('drag');
+    M.tx = drag.tx + dx; M.ty = drag.ty + dy; applyT();
+  });
+  map.addEventListener('pointerup', () => {
+    if (!drag) return;
+    map.classList.remove('drag');
+    if (!drag.moved) {
+      if (drag.id) { const id = drag.id; if (S.sel === id) closeDrawer(); else focus(id); }
+      else if (S.sel) closeDrawer();
+    }
+    drag = null;
+  });
+  map.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = map.getBoundingClientRect();
+    zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  $('.mctl', map).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-z]'); if (!b) return;
+    const W = map.clientWidth / 2, H = map.clientHeight / 2;
+    if (b.dataset.z === 'in') zoomAt(1.25, W, H, true);
+    if (b.dataset.z === 'out') zoomAt(0.8, W, H, true);
+    if (b.dataset.z === 'fit') fit();
+  });
+})();
 
 function nodeChip(id) {
   const n = byId[id];
@@ -487,8 +652,7 @@ function nodeChip(id) {
 }
 
 function qCard(qid) {
-  return `<div class="qcard"><div class="qh"><span class="qmark">?</span><span>${esc(QS[qid].t)}</span></div>
-    <textarea class="ans" data-q="${qid}" placeholder="Görüşmede cevabı buraya not alın…">${esc(answers[qid] || '')}</textarea></div>`;
+  return `<div class="qcard"><div class="qh"><span class="qmark">?</span><span>${esc(QS[qid].t)}</span></div></div>`;
 }
 
 function openDrawer(id) {
@@ -503,7 +667,7 @@ function openDrawer(id) {
       ${n.from?.length ? `<div class="dr-sec"><h4>Nereden geliyor</h4><div class="chips">${n.from.map(nodeChip).join('')}</div></div>` : ''}
       ${n.to.length ? `<div class="dr-sec"><h4>Nereye gidiyor</h4><div class="chips">${n.to.map(nodeChip).join('')}</div></div>` : ''}
     </div>
-    <div class="dr-q">${n.q?.length ? `<div class="dr-sec"><h4>Netleştirelim</h4></div>${n.q.map(qCard).join('')}` : `<div class="dr-sec"><h4>Netleştirelim</h4><p style="color:var(--muted);font-size:14px">Bu kutu için açık soru yok. Yanlış gördüğünüz bir şey varsa görüşmede not alalım.</p></div>`}</div>
+    <div class="dr-q">${n.q?.length ? `<div class="dr-sec"><h4>Netleştirelim</h4></div>${n.q.map(qCard).join('')}` : `<div class="dr-sec"><h4>Netleştirelim</h4><p style="color:var(--muted);font-size:14px">Bu kısım için açık soru yok. Yanlış gördüğünüz bir şey varsa görüşmede konuşalım.</p></div>`}</div>
   </div>`;
   dr.classList.add('open');
   document.body.classList.add('sheet');
@@ -512,9 +676,9 @@ function closeDrawer() { $('#drawer').classList.remove('open'); document.body.cl
 
 function applyLocks() {
   $$('[data-pkgx]').forEach((el) => el.classList.toggle('locked', locked(el.dataset.pkgx)));
-  $$('.node').forEach((el) => el.classList.toggle('locked', locked(byId[el.dataset.id].pkg)));
+  $$('.nd').forEach((el) => el.classList.toggle('locked', locked(byId[el.dataset.id].pkg)));
+  $$('.edge').forEach((el) => el.classList.toggle('lk', locked(byId[el.dataset.a].pkg) || locked(byId[el.dataset.b].pkg)));
   $$('#pkgSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.pkg === S.pkg));
-  drawWires();
 }
 
 /* ---------- lesson walk ---------- */
@@ -646,8 +810,8 @@ function renderLanes() {
 function qCount() { $('#qCount').textContent = Object.keys(QS).length; }
 function openQs() {
   $('#qbox').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Netleştirmemiz gerekenler</h3><button class="x" data-qclose>✕</button></div>
-    <p>Görüşmede bu soruların üzerinden geçelim. Cevapları buraya not alabilirsiniz; bu bilgisayarda saklanır.</p>
-    ${Object.entries(QS).map(([k, q], i) => `<div class="qitem${answers[k] ? ' ok' : ''}"><span class="qmark">${answers[k] ? '✓' : i + 1}</span><div><b>${esc(q.t)}</b><div class="where">${esc(q.w)}</div><textarea class="ans" data-q="${k}" placeholder="Cevap…">${esc(answers[k] || '')}</textarea></div></div>`).join('')}`;
+    <p>Görüşmede bu soruların üzerinden birlikte geçeceğiz.</p>
+    ${Object.entries(QS).map(([k, q], i) => `<div class="qitem"><span class="qmark">${i + 1}</span><div><b>${esc(q.t)}</b><div class="where">${esc(q.w)}</div></div></div>`).join('')}`;
   $('#qpanel').classList.add('open');
 }
 
@@ -659,16 +823,14 @@ function setTab(t) {
   if (t !== 'ov') { $('#drawer').classList.remove('open'); document.body.classList.remove('sheet'); }
   if (t === 'walk') renderWalk();
   if (t === 'lanes') renderLanes();
-  if (t === 'ov') requestAnimationFrame(drawWires);
+  if (t === 'ov' && M.ready) requestAnimationFrame(() => (M.fitted ? applyT() : fit(false)));
   history.replaceState(null, '', '#' + t);
 }
 
 document.addEventListener('click', (e) => {
   const t = e.target;
-  const node = t.closest('.node');
-  if (node) { focus(S.sel === node.dataset.id ? null : node.dataset.id); if (!S.sel) closeDrawer(); return; }
   const go = t.closest('[data-go]');
-  if (go) { setTab('ov'); focus(go.dataset.go); $(`.node[data-id="${go.dataset.go}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(drawWires, 400); return; }
+  if (go) { setTab('ov'); $('#map').scrollIntoView({ block: 'start', behavior: 'smooth' }); focus(go.dataset.go); setTimeout(() => centerOn(go.dataset.go), 50); return; }
   if (t.closest('[data-close]')) return closeDrawer();
   const tab = t.closest('#tabs button'); if (tab) return setTab(tab.dataset.tab);
   const pk = t.closest('#pkgSeg button');
@@ -678,12 +840,6 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-prev]')) { S.step = Math.max(S.step - 1, 0); return renderWalk(); }
   if (t.closest('#qOpen')) return openQs();
   if (t.closest('[data-qclose]') || t === $('#qpanel')) return $('#qpanel').classList.remove('open');
-  if (S.tab === 'ov' && S.sel && !t.closest('#drawer') && !t.closest('.ov')) closeDrawer();
-});
-document.addEventListener('input', (e) => {
-  const ta = e.target.closest('textarea.ans'); if (!ta) return;
-  const v = ta.value.trim(); if (v) answers[ta.dataset.q] = ta.value; else delete answers[ta.dataset.q];
-  saveAns();
 });
 document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('textarea')) return;
@@ -691,7 +847,7 @@ document.addEventListener('keydown', (e) => {
   if (S.tab === 'walk' && e.key === 'ArrowRight') { S.step = Math.min(S.step + 1, STEPS.length - 1); renderWalk(); }
   if (S.tab === 'walk' && e.key === 'ArrowLeft') { S.step = Math.max(S.step - 1, 0); renderWalk(); }
 });
-addEventListener('resize', () => requestAnimationFrame(drawWires));
+addEventListener('resize', () => { if (S.tab === 'ov') fit(false); });
 
 renderOv();
 qCount();
