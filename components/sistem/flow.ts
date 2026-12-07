@@ -20,6 +20,7 @@ export type Question = {
 export type QuestionId =
   | "sektor"
   | "ekip"
+  | "yokluk"
   | "duzen"
   | "araclar"
   | "harcama"
@@ -60,6 +61,19 @@ export const QUESTIONS: Record<QuestionId, Question> = {
       { id: "6-20", label: "6–20" },
       { id: "21-50", label: "21–50" },
       { id: "50+", label: "50'den fazla" },
+    ],
+  },
+  yokluk: {
+    id: "yokluk",
+    title: "Bir hafta işin başında olmasanız ne olur?",
+    art: "yokluk",
+    trust:
+      "Dürüst cevap en iyi analizi getirir; bu bilgi yalnızca bizde kalır.",
+    options: [
+      { id: "durur", label: "Her şey durur" },
+      { id: "cogu", label: "Çoğu iş aksar" },
+      { id: "biraz", label: "Bazı şeyler aksar" },
+      { id: "sorunsuz", label: "Sorunsuz yürür" },
     ],
   },
   duzen: {
@@ -192,7 +206,7 @@ export const QUESTIONS: Record<QuestionId, Question> = {
 /** The ordered path for the current answers. Branches on "duzen". */
 export function pathFor(a: Answers): QuestionId[] {
   const duzen = a.duzen as string | undefined;
-  const path: QuestionId[] = ["sektor", "ekip", "duzen"];
+  const path: QuestionId[] = ["sektor", "ekip", "yokluk", "duzen"];
   if (duzen !== "kagit") path.push("araclar", "harcama", "elle");
   if (duzen === "kendi") path.push("eksik");
   path.push("kagit", "saat", "yogun", "dert");
@@ -310,6 +324,15 @@ export type Module = { title: string; replaces?: string };
 export function findingsFor(a: Answers): Finding[] {
   const n = numbersFor(a);
   const f: Finding[] = [];
+  if (a.yokluk === "durur" || a.yokluk === "cogu") {
+    f.push({
+      text: "İş büyük ölçüde size bağlı: siz olmadığınızda siparişler, müşteriler ve hesaplar aksıyor.",
+    });
+  } else if (a.yokluk === "biraz") {
+    f.push({
+      text: "Siz olmadığınızda bazı işler aksıyor; bunlar tek sistemde kendi kendine yürüyebilir.",
+    });
+  }
   if (n.tools.length >= 2) {
     f.push({
       text: `${n.tools.length} ayrı programa ödeme yapıyorsunuz ve bunlar birbirine bağlı değil.`,
@@ -356,7 +379,7 @@ export function modulesFor(a: Answers): Module[] {
 
   if (toolNames.length >= 2) {
     m.push({
-      title: "Tek panel: işin tamamı aynı ekranda",
+      title: "Yapay zekâ destekli tek panel: işin tamamı aynı ekranda",
       replaces: toolNames.join(", "),
     });
   }
@@ -365,10 +388,18 @@ export function modulesFor(a: Answers): Module[] {
     ...(a.yogun ? [a.yogun as string] : []),
   ]);
   if (want.has("siparis"))
-    m.push({ title: "Sipariş takibi: alındı → hazırlanıyor → teslim" });
+    m.push({
+      title:
+        "Siparişler kendiliğinden kaydedilir: alındı → hazırlanıyor → teslim",
+    });
   if (want.has("randevu") || n.tools.includes("randevu"))
     m.push({ title: "Online randevu ve otomatik hatırlatma" });
-  if (want.has("musteri") || n.tools.includes("crm"))
+  if (want.has("musteri") || a.duzen === "kagit")
+    m.push({
+      title:
+        "Müşteri mesajlarını yapay zekâ cevaplar, siz yalnızca gerekeni görürsünüz",
+    });
+  if (n.tools.includes("crm"))
     m.push({ title: "Müşteri kartı: geçmiş, notlar, sıradaki adım" });
   if (want.has("stok") || n.tools.includes("stok"))
     m.push({ title: "Anlık stok: satışla birlikte düşer" });
@@ -381,7 +412,9 @@ export function modulesFor(a: Answers): Module[] {
     want.has("rapor") ||
     arr(a.eksik).includes("rapor")
   )
-    m.push({ title: "Otomatik rapor: günlük ciro, kâr, bekleyen işler" });
+    m.push({
+      title: "Ay sonu raporu kendiliğinden hazır, yapay zekâ özetiyle",
+    });
   if (
     n.manual.length > 0 ||
     n.tools.includes("muhasebe") ||
@@ -395,23 +428,28 @@ export function modulesFor(a: Answers): Module[] {
   if (arr(a.eksik).includes("mobil"))
     m.push({ title: "Telefondan kullanılan sade ekranlar" });
 
+  if (a.yokluk === "durur" || a.yokluk === "cogu")
+    m.push({
+      title: "Siz yokken de yürüyen iş akışı: kim neyi yapacak, sistem söyler",
+    });
   if (m.length === 0)
-    m.push({ title: "İş akışınıza göre kurulmuş tek sistem" });
+    m.push({ title: "İşinize göre kurulan, yapay zekâ destekli tek sistem" });
 
   // Most relevant first: the merge, what breaks on busy days, then removing manual work.
   const pain = a.yogun as string | undefined;
   const painWord: Record<string, string> = {
     siparis: "Sipariş",
     stok: "stok",
-    musteri: "Müşteri",
+    musteri: "Müşteri mesajlarını",
     gorev: "Görev",
-    rapor: "rapor",
+    rapor: "raporu",
   };
   const rank = (x: Module) => {
     if (x.replaces) return 0;
+    if (x.title.startsWith("Siz yokken")) return 1;
     if (pain && painWord[pain] && x.title.includes(painWord[pain])) return 1;
     if (x.title.includes("aktarım")) return 2;
-    if (x.title.startsWith("Otomatik rapor")) return 3;
+    if (x.title.startsWith("Ay sonu raporu")) return 3;
     return 4;
   };
   return m
@@ -431,7 +469,7 @@ export function interludeLines(kind: "araclar" | "is", a: Answers): string[] {
       lines.push(`${n.tools.length} program haritaya eklendi`);
     if (n.monthlySpend)
       lines.push(
-        `Aylık program gideri ~${tl(n.monthlySpend)} olarak hesaplandı`,
+        `Programlara şu an ayda ~${tl(n.monthlySpend)} ödediğiniz hesaplandı`,
       );
     if (n.manual.length)
       lines.push(`${n.manual.length} elle taşıma noktası işaretlendi`);
@@ -452,6 +490,8 @@ export function interludeLines(kind: "araclar" | "is", a: Answers): string[] {
     );
   if (a.yogun && a.yogun !== "yok")
     lines.push("Yoğun gün darboğazı belirlendi");
+  if (a.yokluk === "durur" || a.yokluk === "cogu")
+    lines.push("Size bağlı işler işaretlendi");
   lines.push(`${modulesFor(a).length} parçalık bir sistem taslağı çıkarıldı`);
   return lines;
 }

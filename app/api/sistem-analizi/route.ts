@@ -206,7 +206,7 @@ export async function POST(req: Request) {
     company ? `İşletme: ${company}` : null,
     `Dönüş: ${channel === "arama" ? "Telefonla arama" : "WhatsApp"}`,
     "",
-    `Aylık program gideri: ${n.monthlySpend ? `~${tl(n.monthlySpend)}` : "—"}`,
+    `Şu an programlara ödediği (ay): ${n.monthlySpend ? `~${tl(n.monthlySpend)}` : "—"}`,
     `Haftalık elle iş: ${n.weeklyHours ? `~${n.weeklyHours} saat` : "—"}`,
     "",
     "Bulgular:",

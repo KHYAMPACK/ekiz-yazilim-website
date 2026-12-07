@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import SistemAnalizi from "@/components/sistem/SistemAnalizi";
 
 export const metadata: Metadata = {
-  title: "Ücretsiz Sistem Analizi | Daha Az Program, Tek Sistem",
+  title: "Ücretsiz Sistem Analizi | İşiniz Siz Olmadan da Yürüsün",
   description:
-    "Birkaç soruda işinizin nasıl yürüdüğünü çıkaralım: hangi programlara ne ödüyorsunuz, nerede elle iş yapıyorsunuz. Sonunda size uygun sistemin özetini görün.",
+    "Siparişler, müşteriler, randevular, hesaplar… Hepsini yapay zekâ destekli, işinize özel tek bir sistemde topluyoruz. Birkaç soruda ücretsiz sistem analizinizi görün.",
   alternates: { canonical: "/sistem-analizi" },
 };
 

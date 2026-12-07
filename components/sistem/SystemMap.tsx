@@ -81,18 +81,23 @@ export default function SystemMap({
 
   if (compact) {
     return (
-      <div className="flex items-center gap-4 overflow-x-auto rounded-2xl border border-sc-border bg-sc-surface px-4 py-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-sc-border bg-sc-surface px-4 py-3 text-sm">
         <span className="shrink-0 text-sc-muted">Haritanız</span>
         <span className="shrink-0 font-medium">{chips.length} parça</span>
         {n.monthlySpend !== null && (
-          <span className="shrink-0 font-medium">
-            <Count value={n.monthlySpend} format={tl} />
+          <span className="shrink-0">
+            <span className="text-sc-muted">Şu an ödediğiniz </span>
+            <span className="font-medium">
+              <Count value={n.monthlySpend} format={tl} />
+            </span>
             <span className="text-sc-muted">/ay</span>
           </span>
         )}
         {n.weeklyHours !== null && (
-          <span className="shrink-0 font-medium">
-            ~{n.weeklyHours} saat<span className="text-sc-muted">/hafta</span>
+          <span className="shrink-0">
+            <span className="text-sc-muted">Elle iş </span>
+            <span className="font-medium">~{n.weeklyHours} saat</span>
+            <span className="text-sc-muted">/hafta</span>
           </span>
         )}
       </div>
@@ -160,7 +165,9 @@ export default function SystemMap({
 
       <dl className="mt-5 grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-sc-surface-2 p-4">
-          <dt className="text-xs text-sc-muted">Aylık program gideri</dt>
+          <dt className="text-xs text-sc-muted">
+            Şu an programlara ödediğiniz (ay)
+          </dt>
           <dd className="mt-1 text-xl font-medium">
             {n.monthlySpend !== null ? (
               <Count value={n.monthlySpend} format={(v) => `~${tl(v)}`} />

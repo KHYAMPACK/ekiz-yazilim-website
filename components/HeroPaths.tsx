@@ -35,10 +35,7 @@ const stretched =
 
 export default function HeroPaths() {
   return (
-    <section
-      id="ust"
-      className="relative overflow-hidden"
-    >
+    <section id="ust" className="relative overflow-hidden">
       <div className="sc-glow pointer-events-none absolute inset-0 z-0" />
       <div className="sc-grid pointer-events-none absolute inset-0 z-0" />
 
@@ -73,15 +70,18 @@ export default function HeroPaths() {
               </span>
             </article>
           ))}
-          <article className={`${cardClass} sm:col-span-2 lg:col-span-4 sm:flex-row sm:items-center sm:gap-6`}>
+          <article
+            className={`${cardClass} sm:col-span-2 lg:col-span-4 sm:flex-row sm:items-center sm:gap-6`}
+          >
             <div className="flex-1">
               <h2 className="sc-h3">
                 <Link href="/sistem-analizi" className={stretched}>
-                  Çok fazla programa mı ödüyorsunuz?
+                  İşinizin en çok çalışan elemanı siz misiniz?
                 </Link>
               </h2>
               <p className="sc-body mt-2 !text-sm">
-                Dağınık programlarınızı tek sisteme toplayalım. Ücretsiz analiz, 3 dakika.
+                Siparişten hesaba her şeyi yapay zekâ destekli, işinize özel tek
+                bir sistemde toplayalım. Ücretsiz sistem analizi, 3 dakika.
               </p>
             </div>
             <span
@@ -100,7 +100,10 @@ export default function HeroPaths() {
           >
             Yaptığım işleri gör
             <span className="text-sc-muted">{works.length} proje</span>
-            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+            <span
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
               →
             </span>
           </Link>

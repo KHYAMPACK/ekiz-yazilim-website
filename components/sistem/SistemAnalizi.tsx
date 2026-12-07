@@ -245,11 +245,12 @@ function Start({ onStart }: { onStart: () => void }) {
         <Illustration name="start" size={200} />
       </div>
       <h1 className="sc-h1 mt-10 max-w-2xl !text-[clamp(2.2rem,5.4vw,3.8rem)]">
-        Daha az program, tek sistem, daha düşük maliyet.
+        Kendi kurduğunuz işin{" "}
+        <span className="sc-em">en çok çalışan elemanı</span> sizsiniz.
       </h1>
       <p className="sc-lead mt-5 max-w-xl">
-        Birkaç soruda işinizin nasıl yürüdüğünü çıkaralım, size uygun sistemi
-        birlikte görelim.
+        Siparişler, müşteriler, randevular, hesaplar… Hepsini yapay zekâ
+        destekli, işinize özel tek bir sistemde topluyoruz.
       </p>
       <button
         type="button"
@@ -259,7 +260,7 @@ function Start({ onStart }: { onStart: () => void }) {
         Başla
       </button>
       <p className="mt-5 text-sm text-sc-muted">
-        Ücretsiz · Yaklaşık 3 dakika · Kayıt gerekmez
+        Ücretsiz sistem analizi · Yaklaşık 3 dakika · Kayıt gerekmez
       </p>
     </main>
   );
@@ -438,11 +439,13 @@ function Summary({
         İşletmenizin özeti
       </h1>
 
+      <Offer onContinue={onContinue} className="mt-8" />
+
       {pieces.length > 0 && (
         <div className="mt-8 rounded-3xl bg-sc-surface-2 px-2 py-6 sm:px-4">
           <Merge pieces={pieces} />
           <p className="mt-2 text-center text-sm text-sc-muted">
-            {pieces.length} dağınık parça → tek sistem
+            Bugün: her şey sizde → İşinize göre kurulan sistem
           </p>
         </div>
       )}
@@ -450,8 +453,8 @@ function Summary({
       <dl className="mt-8 grid gap-3 sm:grid-cols-3">
         {n.monthlySpend ? (
           <Stat
-            label="Aylık program gideri"
-            value={`~${tl(n.monthlySpend)}`}
+            label="Şu an programlara ödediğiniz"
+            value={`~${tl(n.monthlySpend)}/ay`}
             sub={n.yearlySpend ? `yılda ~${tl(n.yearlySpend)}` : undefined}
           />
         ) : (
@@ -500,7 +503,7 @@ function Summary({
       </section>
 
       <section className="mt-12">
-        <h2 className="sc-h3">Size kurabileceğimiz sistem</h2>
+        <h2 className="sc-h3">İşinize göre kurulan sistem</h2>
         <ol className="mt-5 grid gap-3">
           {modules.map((m, i) => (
             <motion.li
@@ -531,14 +534,68 @@ function Summary({
         tabloyu ücretsiz analiz görüşmesinde birlikte çıkarırız.
       </p>
 
+      <Offer onContinue={onContinue} className="mt-8" />
+    </div>
+  );
+}
+
+const PROMISES = [
+  "Tamamen ücretsiz",
+  "Biz sizi arayalım ya da WhatsApp'tan yazalım",
+  "Hiçbir taahhüt yok, devam etmek zorunda değilsiniz",
+  "Kart ya da ödeme bilgisi istemiyoruz",
+  "Bir iş günü içinde dönüş",
+];
+
+/** The one call to action on the summary, shown at the top and again at the end. */
+function Offer({
+  onContinue,
+  className = "",
+}: {
+  onContinue: () => void;
+  className?: string;
+}) {
+  return (
+    <section
+      className={`rounded-3xl bg-[#141413] p-6 text-[#f3f0e8] sm:p-8 ${className}`}
+    >
+      <h2 className="sc-h3 !text-[#e58a5c]">Ücretsiz sistem analizi</h2>
+      <p className="mt-2 text-[#c9c5ba]">
+        Bu özeti birlikte netleştirelim; size uygun sistemi kaba bir maliyet
+        tahminiyle yazılı olarak çıkaralım.
+      </p>
+      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+        {PROMISES.map((t) => (
+          <li key={t} className="flex items-start gap-2.5 text-[0.95rem]">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              className="mt-0.5 shrink-0"
+            >
+              <circle cx="10" cy="10" r="10" fill="#e58a5c" />
+              <path
+                d="M5.5 10.5 L8.5 13.5 L14.5 7"
+                stroke="#141413"
+                strokeWidth="2.2"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {t}
+          </li>
+        ))}
+      </ul>
       <button
         type="button"
         onClick={onContinue}
-        className="sc-btn sc-btn--primary mt-8 min-w-[14rem] text-base"
+        className="sc-btn sc-btn--primary mt-7 w-full text-base sm:w-auto sm:min-w-[16rem]"
       >
         Ücretsiz analizi isteyin
       </button>
-    </div>
+    </section>
   );
 }
 

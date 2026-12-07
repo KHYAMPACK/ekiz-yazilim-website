@@ -11,6 +11,7 @@ export type IllustrationName =
   | "start"
   | "sektor"
   | "ekip"
+  | "yokluk"
   | "duzen"
   | "araclar"
   | "harcama"
@@ -88,6 +89,16 @@ const ART: Record<IllustrationName, Art> = {
       "M130 92 C118 92 118 72 130 72 C142 72 142 92 130 92",
       "M100 82 C86 82 86 58 100 58 C114 58 114 82 100 82",
       "M48 132 C50 108 90 106 94 126 M106 126 C110 106 150 108 152 132 M76 118 C82 92 118 92 124 118",
+    ],
+  },
+  // An empty chair.
+  yokluk: {
+    seed: 52,
+    lines: [
+      "M72 50 C70 80 72 120 72 154",
+      "M72 112 L136 110 L136 154",
+      "M72 112 C70 104 76 100 84 100 L132 98",
+      "M124 64 C132 58 142 58 148 64 M132 50 C138 46 146 46 150 50",
     ],
   },
   duzen: {
