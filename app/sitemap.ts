@@ -83,6 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${seo.siteUrl}/sistem-analizi`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${seo.siteUrl}/site-kontrol`,
       lastModified,
       changeFrequency: "monthly",

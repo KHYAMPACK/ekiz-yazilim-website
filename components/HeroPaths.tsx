@@ -73,6 +73,24 @@ export default function HeroPaths() {
               </span>
             </article>
           ))}
+          <article className={`${cardClass} sm:col-span-2 lg:col-span-4 sm:flex-row sm:items-center sm:gap-6`}>
+            <div className="flex-1">
+              <h2 className="sc-h3">
+                <Link href="/sistem-analizi" className={stretched}>
+                  Çok fazla programa mı ödüyorsunuz?
+                </Link>
+              </h2>
+              <p className="sc-body mt-2 !text-sm">
+                Dağınık programlarınızı tek sisteme toplayalım. Ücretsiz analiz, 3 dakika.
+              </p>
+            </div>
+            <span
+              aria-hidden
+              className="mt-4 inline-flex shrink-0 items-center gap-2 font-medium text-sc-accent-text transition-transform duration-300 group-hover:translate-x-1 sm:mt-0"
+            >
+              Analize başla →
+            </span>
+          </article>
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 text-[0.9375rem] sm:flex-row sm:gap-8">
