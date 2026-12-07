@@ -20,7 +20,7 @@ import {
 } from "./flow";
 import Illustration from "./Illustration";
 import Interlude from "./Interlude";
-import Merge from "./Merge";
+import Merge, { type Piece } from "./Merge";
 import SystemMap from "./SystemMap";
 
 type Phase =
@@ -427,7 +427,10 @@ function Summary({
   const n = numbersFor(answers);
   const findings = findingsFor(answers);
   const modules = modulesFor(answers);
-  const pieces = [...n.tools.map(shortTool), ...n.paper.map(shortPaper)];
+  const pieces: Piece[] = [
+    ...n.tools.map((t) => ({ label: shortTool(t), kind: "tool" as const })),
+    ...n.paper.map((p) => ({ label: shortPaper(p), kind: "paper" as const })),
+  ];
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -436,7 +439,7 @@ function Summary({
       </h1>
 
       {pieces.length > 0 && (
-        <div className="mt-8 rounded-3xl bg-sc-surface-2 px-4 py-6">
+        <div className="mt-8 rounded-3xl bg-sc-surface-2 px-2 py-6 sm:px-4">
           <Merge pieces={pieces} />
           <p className="mt-2 text-center text-sm text-sc-muted">
             {pieces.length} dağınık parça → tek sistem
