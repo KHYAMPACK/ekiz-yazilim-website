@@ -6,6 +6,7 @@ export const SC_PATHS = [
   "/isler",
   "/site-kontrol",
   "/randevu",
+  "/sistem-analizi",
 ] as const;
 
 /** Sections whose pages all use the Scholares theme, including pages generated from data. */

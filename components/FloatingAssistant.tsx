@@ -101,7 +101,16 @@ function playCling() {
 /**
  * Site-wide floating assistant: premade questions + CTA answers + WhatsApp escape.
  */
+/** Pages that show nothing clickable besides their own flow. */
+const HIDDEN_ON = ["/sistem-analizi"];
+
 export default function FloatingAssistant() {
+  const pathname = usePathname();
+  if (pathname && HIDDEN_ON.includes(pathname)) return null;
+  return <FloatingAssistantInner />;
+}
+
+function FloatingAssistantInner() {
   const panelId = useId();
   const themed = isScPath(usePathname());
   const [open, setOpen] = useState(false);

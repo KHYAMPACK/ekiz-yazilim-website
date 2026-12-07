@@ -1556,3 +1556,10 @@ body:has(.sc-root) {
 .ekiz-assistant--sc [class*="divide-black"] > * {
   border-color: #32322e;
 }
+
+/* /sistem-analizi: light paper page inside the Scholares theme. */
+html:has(.sa-root),
+body:has(.sa-root) {
+  color-scheme: light;
+  background: #faf9f5;
+}
